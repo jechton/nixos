@@ -51,6 +51,7 @@
       fzf.enable = true;
       helix.enable = true;
       starship.enable = true;
+      vivid.enable = true;
     };
   };
 

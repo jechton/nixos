@@ -175,7 +175,11 @@
       ];
 
       flake.homeConfigurations.pi = inputs.home-manager.lib.homeManagerConfiguration {
-        pkgs = nixpkgs.legacyPackages.aarch64-linux;
+        # Unfree allowed, like the desktop hosts (modules/system/nixos.nix).
+        pkgs = import nixpkgs {
+          system = "aarch64-linux";
+          config.allowUnfree = true;
+        };
         extraSpecialArgs = { inherit inputs; };
         modules = [ ./home/pi ];
       };

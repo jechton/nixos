@@ -1,6 +1,6 @@
 # Fish and the tools its abbreviations and functions call. Shared by the
-# desktop hosts and the standalone Pi config (home/pi), so it must not
-# reference stylix, burrow options, or impermanence.
+# desktop hosts and the standalone Pi config (home/pi), so it must not read
+# osConfig or use desktop-only options.
 {
   pkgs,
   lib,

@@ -1,7 +1,6 @@
 # Claude Code config. Shared by the desktop hosts and the standalone Pi config
-# (home/pi), so it must not reference impermanence or desktop-only packages:
-# those live in claude-desktop.nix. The Pi has no burrow options, hence the
-# `or false` on the vm check.
+# (home/pi), so it must not reference desktop-only packages: those live in
+# claude-desktop.nix.
 {
   config,
   pkgs,
@@ -51,7 +50,7 @@ let
   };
 in
 {
-  config = lib.mkIf (!(config.burrow.profiles.vm.enable or false)) {
+  config = lib.mkIf (!config.burrow.profiles.vm.enable) {
     # Claude Code rewrites settings.json as a plain file; overwrite it on
     # activation instead of failing on a backup collision.
     home.file."${config.home.homeDirectory}/.claude/settings.json".force = true;
@@ -313,5 +312,13 @@ in
 
     # Opts in to the i-have-adhd SessionStart hook injecting its ruleset every session.
     home.file.".claude/.i-have-adhd-always".text = "";
+
+    home.persistence."/persist" = {
+      directories = [
+        ".claude"
+        ".claude-work"
+      ];
+      files = [ ".claude.json" ];
+    };
   };
 }

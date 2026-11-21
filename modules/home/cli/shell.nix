@@ -1,3 +1,5 @@
+# CLI tools and settings. Shared by the desktop hosts and the standalone Pi
+# config (home/pi). The desktop-only parts are in shell-desktop.nix.
 {
   pkgs,
   lib,
@@ -86,42 +88,6 @@ in
         }
       '';
     };
-
-    ghostty = {
-      enable = true;
-      settings = {
-        # keep-sorted start block=yes
-        copy-on-select = "clipboard";
-        cursor-invert-fg-bg = true;
-        cursor-style = "bar";
-        # Iosevka's default glyphs for ambiguous-width symbols are the WWID
-        # variant, sized for double-width CJK-adjacent cells; their ink overflows
-        # a single terminal cell and overlaps the next character. NWID selects the
-        # properly narrow glyphs.
-        font-feature = "+NWID";
-        keybind = [
-          "alt+enter=new_split:right"
-          "alt+shift+enter=new_split:down"
-          "alt+w=close_surface"
-          "alt+shift+left=goto_split:left"
-          "alt+shift+right=goto_split:right"
-          "alt+up=goto_split:top"
-          "alt+down=goto_split:bottom"
-          "alt+shift+z=toggle_split_zoom"
-          "alt+shift+equal=equalize_splits"
-        ];
-        mouse-hide-while-typing = true;
-        quit-after-last-window-closed = true;
-        # home-manager's ghostty module already sets up fish shell integration
-        shell-integration-features = "ssh-env";
-        unfocused-split-opacity = 0.85;
-        window-inherit-working-directory = true;
-        window-padding-balance = true;
-        # keep-sorted end
-      };
-    };
-
-    lazydocker.enable = !config.burrow.profiles.vm.enable;
 
     nix-search-tv.enable = true;
 

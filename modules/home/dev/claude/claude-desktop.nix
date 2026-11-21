@@ -1,5 +1,5 @@
 # Claude pieces that only make sense on the desktop hosts: the GUI app, voice
-# input, a browser for impeccable, and impermanence paths. The shared Claude
+# input, and a browser for impeccable, plus their state. The shared Claude
 # Code config is in claude.nix. The system side (keyring env var) is in
 # modules/system/claude-desktop.nix.
 {
@@ -23,14 +23,9 @@
       # keep-sorted end
     ];
 
-    home.persistence."/persist" = {
-      directories = [
-        ".claude"
-        ".claude-work"
-        ".config/Claude" # Claude Desktop login session and app state
-        "Claude" # Claude Desktop artifacts and scheduled tasks
-      ];
-      files = [ ".claude.json" ];
-    };
+    home.persistence."/persist".directories = [
+      ".config/Claude" # Claude Desktop login session and app state
+      "Claude" # Claude Desktop artifacts and scheduled tasks
+    ];
   };
 }

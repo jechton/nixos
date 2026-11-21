@@ -1,3 +1,7 @@
+# Claude Code config. Shared by the desktop hosts and the standalone Pi config
+# (home/pi), so it must not reference impermanence or desktop-only packages:
+# those live in claude-desktop.nix. The Pi has no burrow options, hence the
+# `or false` on the vm check.
 {
   config,
   pkgs,
@@ -47,7 +51,7 @@ let
   };
 in
 {
-  config = lib.mkIf (!config.burrow.profiles.vm.enable) {
+  config = lib.mkIf (!(config.burrow.profiles.vm.enable or false)) {
     # Claude Code rewrites settings.json as a plain file; overwrite it on
     # activation instead of failing on a backup collision.
     home.file."${config.home.homeDirectory}/.claude/settings.json".force = true;
@@ -216,7 +220,6 @@ in
           chmod -R u+w "$out"
           cp ${skillMd} "$out/skills/i-have-adhd/SKILL.md"
         '';
-      plugins.impeccable = "${inputs.impeccable}/plugin";
 
       # Anthropic's /commit and /commit-and-push slash commands, amended to
       # stage only the changes relevant to the task (same rule as the
@@ -286,13 +289,9 @@ in
         CLAUDE_CONFIG_DIR="$work" exec claude "$@"
       '')
       # keep-sorted start
-      inputs.claude-desktop.packages.${pkgs.stdenv.hostPlatform.system}.claude-desktop
       pkgs.ast-grep
-      # impeccable's URL scanning only auto-detects Chrome, Chromium, Edge and Brave.
-      pkgs.chromium
       pkgs.fastmod
       pkgs.rtk
-      pkgs.sox
       # keep-sorted end
     ];
 
@@ -314,15 +313,5 @@ in
 
     # Opts in to the i-have-adhd SessionStart hook injecting its ruleset every session.
     home.file.".claude/.i-have-adhd-always".text = "";
-
-    home.persistence."/persist" = {
-      directories = [
-        ".claude"
-        ".claude-work"
-        ".config/Claude" # Claude Desktop login session and app state
-        "Claude" # Claude Desktop artifacts and scheduled tasks
-      ];
-      files = [ ".claude.json" ];
-    };
   };
 }

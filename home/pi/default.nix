@@ -1,12 +1,13 @@
 # Standalone home-manager config for the Raspberry Pi (bunpi), which runs
-# Debian with the Nix package manager, not NixOS. Only the shared shell and
-# editor modules are imported: the rest of modules/home needs stylix, burrow
+# Debian with the Nix package manager, not NixOS. Only the shared shell,
+# editor and Claude modules are imported: the rest of modules/home needs stylix, burrow
 # options and impermanence.
 { inputs, lib, ... }:
 {
   imports = [
     inputs.stylix.homeModules.stylix
     ../../modules/home/cli/fish.nix
+    ../../modules/home/dev/claude/claude.nix
     ../../modules/home/dev/helix.nix
     ../../modules/home/dev/markup.nix
     ../../modules/home/dev/nix.nix

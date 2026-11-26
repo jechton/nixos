@@ -288,7 +288,7 @@ in
               case '*.7z'
                 ${getExe pkgs.p7zip} x "$file"
               case '*.gz'
-                ${getExe pkgs.gzip} -dk "$file"
+                ${getExe pkgs.pigz} -dk "$file"
               case '*.bz2'
                 ${lib.getExe' pkgs.bzip2 "bzip2"} -dk "$file"
               case '*.xz'

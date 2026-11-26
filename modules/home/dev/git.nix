@@ -54,14 +54,20 @@
           # keep-sorted start
           a = "add --all";
           aca = "!git add --all && git commit --amend";
+          amend = "commit --amend --no-edit";
           b = "branch";
           c = "commit -m";
           cl = "clone";
           co = "checkout";
           d = "diff -w";
           f = "fetch";
+          fixup = "commit --fixup";
           fp = "fetch --prune";
+          # Delete local branches whose remote branch was deleted.
+          gone = "!git fetch --prune && git branch -vv | awk '/: gone]/ {print $1}' | xargs -r git branch -D";
           l = "log";
+          last = "log -1 --stat";
+          ll = "log --graph --oneline --decorate";
           r = "rebase";
           rmf = "rm -f";
           rmr = "rm -r";
@@ -73,6 +79,7 @@
           stp = "stash pop";
           stw = "stash show";
           u = "reset --";
+          undo = "reset --soft HEAD~1";
           unstage = "reset --";
           # keep-sorted end
         };

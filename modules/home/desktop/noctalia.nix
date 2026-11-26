@@ -185,6 +185,10 @@ in
 
       # account name must stay "personal_google" to match the OAuth token
       # already stored in the (persisted) system keyring
+      # Low-battery notification percent. Matches lowBatteryPercent in
+      # modules/system/hardware/power.nix (the power-saver switch).
+      battery.warning_threshold = 20;
+
       calendar = {
         enabled = true;
         account.personal_google.type = "google";

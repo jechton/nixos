@@ -170,6 +170,9 @@
         # here) instead, letting the lazygit diff renderer below layer its own
         # feature on top for its narrower diff pane.
         navigate = true;
+        # Delta falls back to $PAGER (bat), which adds a second frame and
+        # line numbers around the diff and wraps it again.
+        pager = "less";
         features = "defaults";
         defaults = {
           side-by-side = true;

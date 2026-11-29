@@ -44,6 +44,10 @@ Code comments are short and explain what and why. Skip obvious lines.
 
 Never simplify away: input validation at trust boundaries, error handling that prevents data loss, security, accessibility, hardware calibration, anything explicitly requested. Non-trivial logic leaves one runnable check behind, the smallest thing that fails if it breaks.
 
+# Git
+
+Commit directly to `main`. Do not create a branch unless asked. Never push without asking.
+
 # Loops and subagents
 
 When waiting (including `/loop`), prefer one blocking call (`gh run watch`) or Monitor. If polling, fetch status fields only, read logs once on failure, match cadence to the job, and call `stop: true` once done.

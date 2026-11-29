@@ -63,6 +63,7 @@ in
 
     firewall = {
       enable = true;
+      # Home Assistant connects to the wall panel preview app on this machine
       allowedTCPPorts = [ 6053 ];
     };
 
@@ -83,7 +84,15 @@ in
     openFirewall = true;
   };
 
-  services.resolved.enable = true;
+  services.resolved = {
+    enable = true;
+    # Encrypt DNS lookups when the server supports it, and fall back to plain
+    # DNS when it doesn't (captive portals, odd Wi-Fi). Strict mode would break those.
+    settings.Resolve = {
+      DNSOverTLS = "opportunistic";
+      DNSSEC = "allow-downgrade";
+    };
+  };
 
   environment.persistence."/persist" = {
     directories = [ "/etc/NetworkManager/system-connections" ];

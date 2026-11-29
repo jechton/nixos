@@ -93,6 +93,11 @@ in
       # keep-sorted end
     };
     sessionVariables = {
+      # zoxide: store real paths so symlinks don't create duplicate entries,
+      # and never learn the home dir itself, the store, or tmp.
+      _ZO_EXCLUDE_DIRS = "${config.home.homeDirectory}:/nix/store/*:/tmp/*";
+      _ZO_RESOLVE_SYMLINKS = "1";
+
       PAGER = "bat";
       # Designate Unicode Private Use Areas as printable so Nerd Font icon
       # glyphs display properly instead of being hidden by less.
@@ -229,6 +234,18 @@ in
               return 1
             end
             mkdir -p -- "$dir" && cd -- "$dir"
+          '';
+        };
+
+        persist-audit = {
+          description = "List files under a directory (default ~) that won't survive a reboot";
+          argumentNames = [ "dir" ];
+          # fish
+          body = ''
+            test -n "$dir"; or set dir ~
+            # Persisted paths are separate mounts or symlinks, so staying on one
+            # filesystem and matching regular files only leaves what gets wiped.
+            ${getExe pkgs.fd} --type f --hidden --one-file-system --exclude .cache . $dir | sort
           '';
         };
 

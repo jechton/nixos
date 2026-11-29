@@ -2,10 +2,6 @@
 # https://www.kernel.org/doc/html/latest/admin-guide/kernel-parameters.html
 {
   boot.kernelParams = [
-    # NixOS produces many wakeups per second, which is bad for battery life.
-    # This kernel parameter disables the timer tick on the last 4 of 8 logical CPUs.
-    "nohz_full=4-7"
-
     # make stack-based attacks on the kernel harder
     "randomize_kstack_offset=on"
 

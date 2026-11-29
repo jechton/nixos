@@ -89,10 +89,17 @@
         };
         color.ui = "auto";
         column.ui = "auto";
-        commit.gpgSign = true;
+        commit = {
+          gpgSign = true;
+          # show the diff in the commit message editor
+          verbose = true;
+        };
         core = {
           compression = 9;
+          # built-in file watcher and untracked-file cache keep `git status` fast in big repos
+          fsmonitor = true;
           preloadindex = true;
+          untrackedCache = true;
           whitespace = "fix,-indent-with-non-tab,trailing-space,cr-at-eol";
           # explicit -F skips OpenSSH's strict default-config ownership check,
           # which misfires under VSCode's FHS sandbox: it maps root (the owner
@@ -102,11 +109,16 @@
         diff = {
           algorithm = "histogram";
           colorMoved = "plain";
+          # moved blocks that only changed indentation still count as moved
+          colorMovedWS = "allow-indentation-change";
           mnemonicPrefix = true;
           renames = "copy";
           interHunkContext = 10;
         };
-        fetch.prune = true;
+        fetch = {
+          prune = true;
+          writeCommitGraph = true;
+        };
         help.autocorrect = "prompt";
         init.defaultBranch = "main";
         merge = {

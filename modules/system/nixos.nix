@@ -45,6 +45,12 @@
 
       max-substitution-jobs = 128;
       http-connections = 128;
+
+      # Build locally when a cache is down instead of failing, and give up on a
+      # dead cache after 5s.
+      fallback = true;
+      connect-timeout = 5;
+
       max-jobs = 2;
       cores = 4;
 
@@ -56,7 +62,6 @@
       substituters = [
         # keep-sorted start
         "https://cache.nixos.org"
-        "https://niri.cachix.org"
         "https://nix-community.cachix.org"
         "https://noctalia.cachix.org"
         # keep-sorted end
@@ -65,7 +70,6 @@
       trusted-public-keys = [
         # keep-sorted start
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-        "niri.cachix.org-1:Wv0OmO7PsuocRKzfDoJ3mulSl7Z6oezYhGhR+3W2964="
         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
         # keep-sorted end

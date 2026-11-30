@@ -15,14 +15,12 @@
     ../../modules/home/cli/fish.nix
     ../../modules/home/cli/shell.nix
     ../../modules/home/dev/claude/claude.nix
-    ../../modules/home/dev/helix.nix
-    ../../modules/home/dev/markup.nix
+    (inputs.import-tree ../../modules/home/dev/helix)
     ../../modules/home/dev/mise.nix
-    ../../modules/home/dev/nix.nix
   ];
 
   # No Wayland over SSH: copy through the terminal (OSC 52) instead of the
-  # desktop clipboard helix.nix selects.
+  # desktop clipboard the helix module selects.
   programs.helix.settings.editor.clipboard-provider = lib.mkForce "termcode";
 
   home = {

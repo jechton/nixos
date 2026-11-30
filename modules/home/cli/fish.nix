@@ -237,6 +237,11 @@ in
           '';
         };
 
+        tmpcd = {
+          description = "Create a temporary directory and cd into it";
+          body = "cd (mktemp -d)";
+        };
+
         persist-audit = {
           description = "List files under a directory (default ~) that won't survive a reboot";
           argumentNames = [ "dir" ];

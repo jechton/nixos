@@ -4,11 +4,15 @@
   home.packages = [
     # keep-sorted start
     pkgs.marksman
+    pkgs.prettier
     pkgs.taplo
     pkgs.typos-lsp
     pkgs.yaml-language-server
     # keep-sorted end
   ];
+
+  # Helix has no built-in definition for typos.
+  programs.helix.languages.language-server.typos.command = "typos-lsp";
 
   programs.helix.languages.language = [
     {
@@ -32,6 +36,14 @@
         "yaml-language-server"
         "typos"
       ];
+      formatter = {
+        command = "prettier";
+        args = [
+          "--parser"
+          "yaml"
+        ];
+      };
+      auto-format = true;
     }
   ];
 }

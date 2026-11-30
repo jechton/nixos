@@ -663,10 +663,14 @@ in
 
   # Television's built-in channels, pinned to the package version so they don't
   # depend on `tv update-channels` writing into the wiped home. recursive keeps
-  # the directory writable-by-merge with channels declared in Nix.
+  # the directory writable-by-merge with channels declared in Nix, which
+  # replace built-ins of the same name.
   xdg.configFile."television/cable" = {
     source = builtins.filterSource (
-      path: _: !lib.elem (lib.removeSuffix ".toml" (baseNameOf path)) (unusedChannels ++ [ "git-repos" ])
+      path: _:
+      !lib.elem (lib.removeSuffix ".toml" (baseNameOf path)) (
+        unusedChannels ++ builtins.attrNames config.programs.television.channels
+      )
     ) "${pkgs.television.src}/cable/unix";
     recursive = true;
   };

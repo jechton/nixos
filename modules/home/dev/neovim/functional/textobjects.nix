@@ -1,0 +1,64 @@
+let
+  call = module: fn: capture: ''
+    function()
+      require("nvim-treesitter-textobjects.${module}").${fn}("${capture}", "textobjects")
+    end
+  '';
+
+  # `a` takes the whole thing, `i` only its inside.
+  selects =
+    key: name: capture:
+    map
+      (variant: {
+        mode = [
+          "o"
+          "x"
+        ];
+        key = variant.prefix + key;
+        lua = true;
+        action = call "select" "select_textobject" "@${capture}.${variant.part}";
+        desc = "${variant.part} ${name}";
+      })
+      [
+        {
+          prefix = "a";
+          part = "outer";
+        }
+        {
+          prefix = "i";
+          part = "inner";
+        }
+      ];
+
+  jump = key: fn: capture: desc: {
+    mode = [
+      "n"
+      "o"
+      "x"
+    ];
+    inherit key desc;
+    lua = true;
+    action = call "move" fn "@${capture}.outer";
+  };
+in
+{
+  programs.nvf.settings.vim = {
+    # Select and jump by code structure: daf deletes a function.
+    treesitter.textobjects = {
+      enable = true;
+      # Selecting jumps forward to the next match when not already inside one.
+      setupOpts.select.lookahead = true;
+    };
+
+    keymaps =
+      selects "f" "function" "function"
+      ++ selects "c" "class" "class"
+      ++ selects "a" "argument" "parameter"
+      ++ [
+        (jump "]m" "goto_next_start" "function" "Next function")
+        (jump "[m" "goto_previous_start" "function" "Previous function")
+        (jump "]]" "goto_next_start" "class" "Next class")
+        (jump "[[" "goto_previous_start" "class" "Previous class")
+      ];
+  };
+}

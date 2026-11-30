@@ -243,14 +243,25 @@ in
         };
 
         persist-audit = {
-          description = "List files under a directory (default ~) that won't survive a reboot";
+          description = "Summarize files under a directory (default ~) that won't survive a reboot";
           argumentNames = [ "dir" ];
           # fish
           body = ''
             test -n "$dir"; or set dir ~
             # Persisted paths are separate mounts or symlinks, so staying on one
             # filesystem and matching regular files only leaves what gets wiped.
-            ${getExe pkgs.fd} --type f --hidden --one-file-system --exclude .cache . $dir | sort
+            # Output: size, file count, folder (two levels deep), biggest first.
+            ${getExe pkgs.fd} --base-directory $dir --strip-cwd-prefix --type f --hidden \
+              --one-file-system --exclude .cache -X stat --printf '%s\t%n\n' \
+              | ${getExe pkgs.gawk} -F\t '
+                {
+                  n = split($2, part, "/")
+                  key = n > 2 ? part[1] "/" part[2] : part[1]
+                  size[key] += $1
+                  count[key]++
+                }
+                END { for (k in size) printf "%d\t%6d  %s\n", size[k], count[k], k }' \
+              | sort -rn | numfmt -d \t --field=1 --to=iec --padding=5
           '';
         };
 

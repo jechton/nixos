@@ -45,6 +45,8 @@
   # the old tagged images behind, so drop unused images older than a week.
   # Volumes are left alone.
   systemd.user = {
+    # User units get a minimal PATH, and nh clean shells out to `nix`.
+    services.nh-clean.Service.Environment = [ "PATH=%h/.nix-profile/bin:/usr/bin:/bin" ];
     services.docker-prune = {
       Unit.Description = "Remove unused Docker images older than a week";
       Service = {

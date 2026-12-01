@@ -10,6 +10,7 @@
 }:
 {
   imports = [
+    ./dup.nix
     ./stubs.nix
     inputs.stylix.homeModules.stylix
     ../../modules/home/cli/fish.nix
@@ -56,6 +57,9 @@
   # shell.nix builds nix-direnv against this; standalone home-manager leaves
   # it unset. Same Nix implementation as the desktop hosts (modules/system/nixos.nix).
   nix.package = pkgs.lixPackageSets.stable.lix;
+
+  # Hide the "unread news items" notice after each switch.
+  news.display = "silent";
 
   programs.home-manager.enable = true;
 }

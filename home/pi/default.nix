@@ -32,7 +32,35 @@
     sessionPath = [ "/home/jeremiah/.local/bin" ];
   };
 
-  programs.nh.enable = true;
+  programs.nh = {
+    enable = true;
+    clean = {
+      enable = true;
+      # Keep the current generation plus one rollback, same as the laptop.
+      extraArgs = "--keep-one";
+    };
+  };
+
+  # Docker comes from Debian. Dangling images only is not enough: `dup` leaves
+  # the old tagged images behind, so drop unused images older than a week.
+  # Volumes are left alone.
+  systemd.user = {
+    services.docker-prune = {
+      Unit.Description = "Remove unused Docker images older than a week";
+      Service = {
+        Type = "oneshot";
+        ExecStart = "/usr/bin/docker image prune -a -f --filter until=168h";
+      };
+    };
+    timers.docker-prune = {
+      Unit.Description = "Weekly Docker image prune";
+      Timer = {
+        OnCalendar = "weekly";
+        Persistent = true;
+      };
+      Install.WantedBy = [ "timers.target" ];
+    };
+  };
 
   # Update the Pi from the pushed flake, showing a diff of what changed.
   # --refresh skips the 1 hour flake cache so a fresh push is picked up.

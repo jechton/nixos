@@ -5,7 +5,9 @@
   home.packages = [
     (pkgs.writeShellApplication {
       name = "dup";
-      runtimeInputs = [ pkgs.fzf ];
+      runtimeInputs = [
+        pkgs.fzf
+      ];
       text = ''
         # Usage: dup [name...]. No args opens an fzf picker (tab selects, ctrl-a selects all).
         cache=/var/cache/motd-images.tsv
@@ -14,8 +16,13 @@
         if [ $# -gt 0 ]; then
           picks=("$@")
         else
+          # Skip containers recreated since the cache was written (already updated).
+          checked=$(stat -c %Y "$cache")
           mapfile -t picks < <(
-            awk -F'\t' '{printf "%-38s %s -> %s\n", $1, $2, $3}' "$cache" |
+            while IFS=$'\t' read -r name cur new _; do
+              created=$(docker inspect -f '{{.Created}}' "$name") || continue
+              [ "$(date -d "$created" +%s)" -le "$checked" ] && printf '%-38s %s -> %s\n' "$name" "$cur" "$new"
+            done < "$cache" |
               fzf --multi --bind 'ctrl-a:select-all' --header 'tab: select, ctrl-a: all, enter: update' |
               awk '{print $1}'
           )
@@ -34,7 +41,8 @@
           docker compose "''${args[@]}" up -d "$svc"
         done
         docker image prune -f >/dev/null
-        echo "done. The MOTD list refreshes on the next image check."
+        # The MOTD hides recreated containers itself; Glance updates at the daily check.
+        echo "done."
       '';
     })
   ];

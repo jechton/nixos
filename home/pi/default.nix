@@ -32,10 +32,13 @@
     sessionPath = [ "/home/jeremiah/.local/bin" ];
   };
 
-  # Update the Pi from the pushed flake. --refresh skips the 1 hour flake cache
-  # so a fresh push is picked up. accept-flake-config trusts the flake's extra
-  # binary caches, which the Pi's Nix ignores otherwise.
-  programs.fish.shellAliases.hms = "home-manager switch --flake github:jechton/nixos#pi -b bak --refresh --option accept-flake-config true";
+  programs.nh.enable = true;
+
+  # Update the Pi from the pushed flake, showing a diff of what changed.
+  # --refresh skips the 1 hour flake cache so a fresh push is picked up.
+  # accept-flake-config trusts the flake's extra binary caches, which the
+  # Pi's Nix ignores otherwise.
+  programs.fish.shellAliases.hms = "nh home switch github:jechton/nixos -c pi -b bak -d always -- --refresh --option accept-flake-config true";
 
   # Terminal-only stylix: no GUI targets. Same scheme as the laptop.
   stylix = {

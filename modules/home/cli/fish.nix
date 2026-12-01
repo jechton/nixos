@@ -70,11 +70,6 @@ in
   home = {
     packages = [
       # keep-sorted start
-      pkgs.fishPlugins.autopair
-      pkgs.fishPlugins.bang-bang
-      pkgs.fishPlugins.bass
-      pkgs.fishPlugins.puffer
-      pkgs.fishPlugins.sponge
       pkgs.p7zip
       pkgs.unzip
       # keep-sorted end
@@ -108,6 +103,23 @@ in
   programs = {
     fish = {
       enable = true;
+      # Listed here, not in home.packages, so fish sources them without
+      # XDG_DATA_DIRS covering the Nix profile (not the case on Debian).
+      plugins =
+        map
+          (name: {
+            inherit name;
+            inherit (pkgs.fishPlugins.${name}) src;
+          })
+          [
+            # keep-sorted start
+            "autopair"
+            "bang-bang"
+            "bass"
+            "puffer"
+            "sponge"
+            # keep-sorted end
+          ];
       # fish
       interactiveShellInit = ''
         set fish_greeting

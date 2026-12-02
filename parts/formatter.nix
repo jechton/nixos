@@ -8,7 +8,6 @@
         statix.enable = true;
         deadnix.enable = true;
         keep-sorted.enable = true;
-        gofmt.enable = true;
         typos = {
           enable = true;
           configFile = "./.typos.toml";

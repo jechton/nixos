@@ -98,7 +98,7 @@ in
         forEach imageTypes "qimgv.desktop"
         // forEach videoTypes "mpv.desktop"
         // forEach audioTypes "mpv.desktop"
-        // forEach textTypes "Helix.desktop"
+        // forEach textTypes "Neovim.desktop"
         // forEach archiveTypes "org.gnome.FileRoller.desktop"
         // {
           # xdg-open's generic resolver does not walk the mime type hierarchy,

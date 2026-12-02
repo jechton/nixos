@@ -2,6 +2,8 @@
 {
   imports = [ inputs.nvf.homeModules.default ];
 
+  home.sessionVariables.EDITOR = "nvim";
+
   programs.nvf = {
     enable = true;
     settings.vim = {

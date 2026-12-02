@@ -429,7 +429,7 @@ in
               --preview-window 'up,60%,+{2}-10')
             if test -n "$selection"
               set -l parts (string split -m2 : -- $selection)
-              $EDITOR "$parts[1]:$parts[2]"
+              $EDITOR +$parts[2] -- $parts[1]
             end
           '';
         };
@@ -561,7 +561,7 @@ in
       settings = {
         auto_check_update = false;
         cd_on_quit = true;
-        editor = "hx";
+        editor = "";
         zoxide_support = true;
         theme = "stylix";
       };

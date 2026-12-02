@@ -66,11 +66,11 @@ in
         # Memo actions read $name (resource) and $sel (first lines, for notifications).
         open_memo() { xdg-open "$base/$name" > /dev/null 2>&1; }
 
-        # Edits the content in Helix inside a terminal, then saves it back.
+        # Edits the content in $EDITOR inside a terminal, then saves it back.
         edit_memo() {
           tmp=$(mktemp --suffix=.md)
           api "$base/api/$name" | jq -j '.content' > "$tmp"
-          ghostty --gtk-single-instance=false -e hx "$tmp"
+          ghostty --gtk-single-instance=false -e "$EDITOR" "$tmp"
           api -X PATCH "$base/api/$name?updateMask=content" \
             -d "$(jq -n --rawfile c "$tmp" '{content: $c}')" > /dev/null
           rm -f "$tmp"

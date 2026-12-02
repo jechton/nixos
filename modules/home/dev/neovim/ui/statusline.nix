@@ -1,4 +1,7 @@
 { lib, ... }: {
+  # The statusline already shows the mode, so skip the "-- INSERT --" message.
+  programs.nvf.settings.vim.options.showmode = false;
+
   programs.nvf.settings.vim.statusline.lualine = {
     enable = true;
     # Breadcrumbs, plus a symbol popup on :Navbuddy. Turns on nvim-navic too.

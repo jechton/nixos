@@ -17,12 +17,28 @@
     ../../modules/home/cli/shell.nix
     ../../modules/home/dev/claude/claude.nix
     (inputs.import-tree ../../modules/home/dev/helix)
+    (inputs.import-tree ../../modules/home/dev/neovim)
     ../../modules/home/dev/mise.nix
   ];
 
   # No Wayland over SSH: copy through the terminal (OSC 52) instead of the
-  # desktop clipboard the helix module selects.
+  # desktop clipboard the neovim module selects.
   programs.helix.settings.editor.clipboard-provider = lib.mkForce "termcode";
+  programs.nvf.settings.vim = {
+    clipboard.providers.wl-copy.enable = lib.mkForce false;
+    luaConfigRC.osc52 = ''
+      local osc52 = require("vim.ui.clipboard.osc52")
+      vim.g.clipboard = {
+        name = "OSC 52",
+        copy = { ["+"] = osc52.copy("+"), ["*"] = osc52.copy("*") },
+        -- Terminals rarely answer paste queries, so paste from the register.
+        paste = {
+          ["+"] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
+          ["*"] = function() return { vim.fn.split(vim.fn.getreg(""), "\n"), vim.fn.getregtype("") } end,
+        },
+      }
+    '';
+  };
 
   home = {
     username = "jeremiah";
@@ -84,6 +100,7 @@
       fish.enable = true;
       fzf.enable = true;
       helix.enable = true;
+      nvf.enable = true;
       starship.enable = true;
       vivid.enable = true;
     };

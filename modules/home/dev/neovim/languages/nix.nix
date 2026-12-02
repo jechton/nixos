@@ -2,7 +2,7 @@
   config,
   inputs,
   lib,
-  osConfig,
+  osConfig ? null,
   ...
 }:
 let
@@ -66,7 +66,8 @@ in
     # Option sets nixd completes from.
     lsp.servers.nixd.settings.nixd = {
       nixpkgs.expr = "import ${inputs.nixpkgs} { }";
-      options = {
+      # The Pi has no NixOS config (osConfig is null) to complete from.
+      options = lib.optionalAttrs (osConfig != null) {
         nixos.expr = "${host}.options";
         # Includes modules imported by the user, such as nvf.
         home-manager.expr = "${host}.options.home-manager.users.valueMeta.attrs.${config.home.username}.configuration.options";

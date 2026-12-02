@@ -28,10 +28,18 @@
           colored = true;
           icon_only = true;
           icon.align = "left";
+          padding = {
+            left = 1;
+            right = 0;
+          };
           separator.right = ""; # icon and filename read as one unit
         }
         {
           "@1" = "filename";
+          padding = {
+            left = 0;
+            right = 1;
+          };
           symbols = {
             modified = " ";
             readonly = " ";

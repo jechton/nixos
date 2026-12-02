@@ -1,9 +1,23 @@
-{ lib, ... }:
+{ lib, pkgs, ... }:
 {
+  # User-wide rumdl config, read by the LSP server, the formatter, and the CLI.
+  xdg.configFile."rumdl/rumdl.toml".source = (pkgs.formats.toml { }).generate "rumdl.toml" {
+    global.disable = [
+      "MD013" # line length limit
+      "MD024" # duplicate headings
+      "MD033" # inline HTML
+      "MD041" # first line must be a heading
+    ];
+  };
+
   programs.nvf.settings.vim = {
     languages.markdown = {
       enable = true;
-      lsp.servers = [ "markdown-oxide" ]; # note links, Obsidian style
+      lsp.servers = [
+        "markdown-oxide" # note links, Obsidian style
+        "rumdl" # lint errors while typing
+      ];
+      extraDiagnostics.enable = false; # rumdl LSP covers it, and this only ran on save
       format.type = [
         "rumdl"
         "injected" # formats code blocks with their language's formatter
@@ -19,6 +33,15 @@
         };
       };
     };
+
+    # nvim-navic takes symbols from one server per buffer and warns when a second
+    # one offers them. markdown-oxide supplies the symbols, so hide rumdl's.
+    # Runs before the LspAttach autocmd that attaches navic.
+    lsp.servers.rumdl.on_attach = lib.generators.mkLuaInline ''
+      function(client)
+        client.server_capabilities.documentSymbolProvider = false
+      end
+    '';
 
     autocmds = [
       {

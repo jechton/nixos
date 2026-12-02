@@ -11,6 +11,15 @@
           return text
         end
       '';
+      # markdown-oxide has no fold ranges and headings aren't indented, so
+      # markdown folds by heading section through treesitter.
+      setupOpts.provider_selector = lib.generators.mkLuaInline ''
+        function(_, filetype)
+          if filetype == "markdown" then
+            return { "treesitter", "indent" }
+          end
+        end
+      '';
     };
 
     # Files open unfolded, as ufo requires.

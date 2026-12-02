@@ -33,6 +33,8 @@
         unfocused-split-opacity = 0.85;
         window-inherit-working-directory = true;
         window-padding-balance = true;
+        # Leftover pixels take the edge cell's color, not a strip of the default bg.
+        window-padding-color = "extend";
         # keep-sorted end
       };
     };

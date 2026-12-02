@@ -4,9 +4,46 @@
     # Breadcrumbs, plus a symbol popup on :Navbuddy. Turns on nvim-navic too.
     integrations.breadcrumbs.navbuddy.enable = true;
 
+    # Square look: no powerline slants, a thin line between components.
+    setupOpts.options = {
+      section_separators = {
+        left = "";
+        right = "";
+      };
+      component_separators = {
+        left = "│";
+        right = "│";
+      };
+    };
+
     # Sections x and z are nvf's defaults minus the "No Active LSP" text and the
     # file format. A section override replaces the whole default list.
     setupOpts.sections = {
+      # Sections a, b and y are nvf's defaults without their slant separators
+      # and empty spacer components. y also drops nvf's stray "t" component.
+      lualine_a = [ "mode" ];
+      lualine_b = [
+        {
+          "@1" = "filetype";
+          colored = true;
+          icon_only = true;
+          icon.align = "left";
+          separator.right = ""; # icon and filename read as one unit
+        }
+        {
+          "@1" = "filename";
+          symbols = {
+            modified = " ";
+            readonly = " ";
+          };
+        }
+      ];
+      lualine_y = [
+        {
+          "@1" = "branch";
+          icon = "•";
+        }
+      ];
       lualine_x = [
         (lib.generators.mkLuaInline ''
           {
@@ -15,7 +52,6 @@
               return table.concat(vim.tbl_map(function(c) return c.name end, clients), ", ")
             end,
             icon = " ",
-            separator = { left = "" },
           }
         '')
         {
@@ -43,18 +79,6 @@
         }
       ];
       lualine_z = [
-        {
-          "@1" = "";
-          draw_empty = true;
-          separator = {
-            left = "";
-            right = "";
-          };
-        }
-        {
-          "@1" = "progress";
-          separator.left = "";
-        }
         [ "location" ]
       ];
     };

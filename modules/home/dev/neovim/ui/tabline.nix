@@ -5,6 +5,8 @@
     mappings.closeCurrent = "<leader>bd"; # keeps splits open
     setupOpts.options = {
       numbers = "none";
+      separator_style = "thin"; # square, a thin line between tabs
+      diagnostics = "nvim_lsp";
       indicator = {
         icon = "▎";
         style = "icon";

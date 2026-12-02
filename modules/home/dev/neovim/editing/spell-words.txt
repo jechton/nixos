@@ -65,6 +65,7 @@ popups
 qimgv
 readahead
 rekey
+repo's
 rnnoise
 rofi
 scsi

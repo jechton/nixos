@@ -82,7 +82,6 @@ in
         "nixos"
         "nixpkgs"
         "nmcli"
-        "noice"
         "nvf"
         "oom"
         "pam"

@@ -1,15 +1,6 @@
 { config, lib, ... }:
 let
   inherit (config.lib.stylix) colors;
-
-  # Halfway between the editor background and the current line: a dimmed current line.
-  channel =
-    name:
-    let
-      value = base: lib.toInt colors."${base}-rgb-${name}";
-    in
-    lib.fixedWidthString 2 "0" (lib.toHexString ((value "base00" + value "base01") / 2));
-  shade = "#${channel "r"}${channel "g"}${channel "b"}";
 in
 {
   programs.nvf.settings.vim = {
@@ -18,12 +9,8 @@ in
       precognition = {
         enable = true; # hints showing where the motion keys would jump
         setupOpts = {
-          # A faint strip behind the whole hint line.
-          highlightColor = {
-            fg = colors.withHashtag.base03;
-            bg = shade;
-          };
-          highlightFullVirtLine = true;
+          startVisible = false; # toggle with <leader>th
+          highlightColor.fg = colors.withHashtag.base02;
           # Priority 0 hides the markers beside the line numbers.
           gutterHints = lib.genAttrs [ "G" "gg" "PrevParagraph" "NextParagraph" ] (text: {
             inherit text;

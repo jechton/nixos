@@ -23,6 +23,7 @@
       "<leader>lg" = "Go to";
       "<leader>lt" = "Toggle";
       "<leader>lw" = "Workspace";
+      "<leader>q" = "Session";
       "<leader>t" = "Toggle / Todo";
       "<leader>td" = "Todo";
       "<leader>x" = "Trouble";
@@ -86,11 +87,6 @@
           pattern = "^align";
           icon = " ";
           color = "purple";
-        }
-        {
-          pattern = "cheatsheet";
-          icon = " ";
-          color = "yellow";
         }
       ];
     };

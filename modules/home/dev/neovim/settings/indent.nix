@@ -2,6 +2,7 @@
   programs.nvf.settings.vim = {
     # Width for new files.
     options = {
+      list = true; # shows tabs, trailing spaces and non-breaking spaces
       shiftwidth = 2;
       tabstop = 2;
     };

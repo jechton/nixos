@@ -44,6 +44,10 @@ in
 {
   programs.nvf.settings.vim = {
     # Select and jump by code structure: daf deletes a function.
+    # Adds quotes, brackets, tags and next/last variants (an, il). The treesitter
+    # keys below (af, ac, aa) are longer mappings and win over its a and i.
+    mini.ai.enable = true;
+
     treesitter.textobjects = {
       enable = true;
       # Selecting jumps forward to the next match when not already inside one.

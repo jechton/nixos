@@ -5,6 +5,7 @@
 
     # Names for the key groups.
     register = {
+      "<leader><leader>" = "Swap buffers";
       "<leader>b" = "Buffers";
       "<leader>bm" = "Move";
       "<leader>bs" = "Sort";
@@ -27,8 +28,21 @@
       "<leader>t" = "Toggle / Todo";
       "<leader>td" = "Todo";
       "<leader>x" = "Trouble";
+      "gO" = "Document symbols";
+      "gr" = "LSP";
+      "gra" = "Code action";
+      "gri" = "Implementation";
+      "grn" = "Rename";
+      "grr" = "References";
+      "grt" = "Type definition";
+      "grx" = "Run code lens";
       "gz" = "Surround";
+      "gzd" = "Delete surround";
+      "gzr" = "Change surround";
+      "gzz" = "Surround line";
       "gZ" = "Surround on new lines";
+      "gZR" = "Change surround on new lines";
+      "gZZ" = "Surround line on new lines";
     };
 
     setupOpts = {

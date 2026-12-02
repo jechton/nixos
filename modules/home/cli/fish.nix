@@ -105,6 +105,8 @@ in
       # keep-sorted end
     };
     sessionVariables = {
+      # Hide starship timeout warnings, they print on every slow prompt.
+      STARSHIP_LOG = "error";
       # zoxide: store real paths so symlinks don't create duplicate entries,
       # and never learn the home dir itself, the store, or tmp.
       _ZO_EXCLUDE_DIRS = "${config.home.homeDirectory}:/nix/store/*:/tmp/*";
@@ -453,6 +455,9 @@ in
       enableTransience = true;
       presets = [ "pure-preset" ];
       settings = {
+        # Cap how long a slow git call can hold the prompt. On timeout the
+        # module is skipped for that prompt.
+        command_timeout = 300;
         character = {
           success_symbol = "[λ](purple)";
           error_symbol = "[λ](red)";

@@ -47,12 +47,25 @@ in
       {
         type = "group";
         val = [
+          (button "f" "Find file" "<cmd>FzfLua files<cr>")
+          (button "g" "Search text" "<cmd>FzfLua live_grep<cr>")
+          (button "t" "File tree" "<cmd>Neotree toggle<cr>")
           (button "e" "New file" "<cmd>ene<cr>")
+        ];
+      }
+      {
+        type = "padding";
+        val = 1;
+      }
+      {
+        type = "group";
+        val = [
           (button "s" "Restore session" "<cmd>lua require(\"persisted\").load()<cr>")
           (button "S" "Pick session" "<cmd>lua require(\"persisted\").select()<cr>")
           (button "p" "Projects" "<cmd>Projects<cr>")
         ];
       }
+      # Recent files in this project, then from anywhere.
       (lib.generators.mkLuaInline ''
         {
           type = "group",

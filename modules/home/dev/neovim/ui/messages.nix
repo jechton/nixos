@@ -1,15 +1,44 @@
+_:
+let
+  # Routine messages that only confirm what just happened. Lua patterns.
+  routineMessages = [
+    "written$"
+    "%d+ lines? yanked"
+    "%d+ fewer lines"
+    "%d+ more lines?"
+    "%d+ lines? [<>]ed"
+    "%d+ lines? less"
+    "%d+ changes?;"
+  ];
+in
 {
-  # Neovim's built-in message and command line UI: popups for messages, a
-  # small box for the command line.
   programs.nvf.settings.vim = {
-    ui.ui2.enable = true;
-    options.cmdheight = 0; # no permanent command line row, ui2 draws it on demand
+    # Floating command line and message popups, shown as notifications.
+    ui.noice = {
+      enable = true;
+      setupOpts = {
+        presets = {
+          bottom_search = false; # search floats like the command box
+          lsp_doc_border = true; # border on hover and signature popups
+        };
+        routes = map (pattern: {
+          filter = {
+            event = "msg_show";
+            kind = "";
+            find = pattern;
+          };
+          opts.skip = true;
+        }) routineMessages;
+      };
+    };
+    notify.nvim-notify.enable = true;
+    options.cmdheight = 0; # noice draws the command line, so no permanent row
 
     keymaps = [
       {
         mode = "n";
         key = "<leader>fn";
-        action = "<cmd>messages<cr>";
+        action = "<cmd>Noice fzf<cr>";
         desc = "Message history";
       }
     ];

@@ -11,6 +11,23 @@
 let
   inherit (lib) getExe;
 
+  # Body shared by the nvim, vi and vim functions: runs the command it was
+  # called as, then cds to the directory nvim ended in (see
+  # modules/home/dev/neovim/settings/cwd-on-exit.nix). Other editors leave the
+  # file empty, so no cd happens.
+  nvimBody = ''
+    set -l editor (status current-function)
+    set -l file (mktemp)
+    NVIM_CWD_FILE=$file command $editor $argv
+    set -l code $status
+    set -l dir (cat $file)
+    rm -f $file
+    if test -d "$dir"; and test "$dir" != "$PWD"
+      cd $dir
+    end
+    return $code
+  '';
+
   # Appended by the --help and -h abbreviations. The trailing test makes the
   # command's exit status the real command's, not bat's, so history filters
   # such as sponge see failures.
@@ -167,6 +184,21 @@ in
       };
 
       functions = {
+        nvim = {
+          description = "Run nvim, then cd to the directory it ended in";
+          body = nvimBody;
+        };
+
+        vi = {
+          description = "Run vi (an nvim alias), then cd to the directory it ended in";
+          body = nvimBody;
+        };
+
+        vim = {
+          description = "Run vim (an nvim alias), then cd to the directory it ended in";
+          body = nvimBody;
+        };
+
         fish_command_not_found = {
           description = "List packages providing the missing command, then suggest running it via comma";
           # fish

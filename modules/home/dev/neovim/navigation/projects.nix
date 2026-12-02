@@ -4,7 +4,11 @@
     # on), so file and text search cover the whole project.
     projects.project-nvim = {
       enable = true;
-      setupOpts.manual_mode = false;
+      setupOpts = {
+        manual_mode = false;
+        # The "lsp" method calls vim.lsp.buf_get_clients, which is deprecated.
+        detection_methods = [ "pattern" ];
+      };
     };
 
     # project-nvim only ships a telescope picker, so list its history in fzf-lua.

@@ -24,12 +24,16 @@
       {
         event = [ "FileType" ];
         pattern = [ "markdown" ];
-        desc = "Map the Markdown render toggle";
+        desc = "Map the Markdown render toggles";
         callback = lib.generators.mkLuaInline ''
           function(event)
             vim.keymap.set("n", "<leader>tm", "<cmd>Markview toggle<cr>", {
               buffer = event.buf,
               desc = "Toggle Markdown rendering",
+            })
+            vim.keymap.set("n", "<leader>tM", "<cmd>Markview splitToggle<cr>", {
+              buffer = event.buf,
+              desc = "Toggle Markdown rendered split",
             })
           end
         '';

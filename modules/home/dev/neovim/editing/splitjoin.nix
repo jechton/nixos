@@ -1,4 +1,4 @@
 {
-  # gS splits a list or call over lines, gJ joins it back.
+  # gS toggles a list or call between one line and one item per line.
   programs.nvf.settings.vim.mini.splitjoin.enable = true;
 }

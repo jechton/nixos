@@ -41,3 +41,4 @@ Pre-commit hooks run `treefmt --fail-on-change` and `betterleaks` (secret scan).
 - Do not hand-format Nix. Run `nix fmt`.
 - Noctalia changes: write Luau plugins (own plugins in `~/Projects/noctalia-plugins`). Do not patch noctalia source with `overrideAttrs`.
 - Do not commit unless asked.
+- A message that is only pasted config, with no instructions, means compare it. Do not add it. Check each setting against this repo's config and against the defaults at every layer (for Neovim: nvf and Neovim itself; for other tools: the module and the program). Report what differs from the repo, what differs from the defaults, and what matches. Offer to add the differences.

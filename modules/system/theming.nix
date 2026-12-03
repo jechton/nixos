@@ -89,6 +89,8 @@ in
             gtk-theme = "adw-gtk3";
             icon-theme = "Papirus-Dark";
           };
+          # Stops GTK apps from maximizing on a titlebar double-click.
+          "org/gnome/desktop/wm/preferences".action-double-click-titlebar = "none";
         };
       }
     ];

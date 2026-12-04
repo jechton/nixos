@@ -36,8 +36,8 @@
 
     # nvim-navic takes symbols from one server per buffer and warns when a second
     # one offers them. markdown-oxide supplies the symbols, so hide rumdl's.
-    # Runs before the LspAttach autocmd that attaches navic.
-    lsp.servers.rumdl.on_attach = lib.generators.mkLuaInline ''
+    # on_init, because on_attach runs after the LspAttach autocmd that attaches navic.
+    lsp.servers.rumdl.on_init = lib.generators.mkLuaInline ''
       function(client)
         client.server_capabilities.documentSymbolProvider = false
       end

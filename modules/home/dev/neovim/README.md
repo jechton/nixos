@@ -19,7 +19,7 @@ Search keys inside Neovim with `<leader>fk`.
 ### Editing
 
 - **align**: Lines text up in columns: ga, then the separator.
-- **autopairs**: Closes brackets and quotes.
+- **autopairs**: Closes brackets and quotes. Enter between an opening and closing tag puts the cursor on its own line between them.
 - **boole**: Ctrl-a / Ctrl-x also cycle words: true/false, yes/no, on/off, weekdays, months.
 - **csv**: CSV and TSV files show as aligned columns. :CsvViewToggle switches it.
 - **move**: Alt+hjkl moves lines and selections.

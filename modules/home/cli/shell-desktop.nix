@@ -32,9 +32,9 @@
         shell-integration-features = "ssh-env";
         unfocused-split-opacity = 0.85;
         window-inherit-working-directory = true;
-        window-padding-balance = true;
-        # Leftover pixels take the edge cell's color, not a strip of the default bg.
-        window-padding-color = "extend";
+        window-padding-balance = "equal";
+        # Leftover pixels stay plain, so the Neovim statusline keeps its height.
+        window-padding-color = "background";
         # keep-sorted end
       };
     };

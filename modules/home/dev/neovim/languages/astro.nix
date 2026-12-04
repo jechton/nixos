@@ -18,8 +18,8 @@
       };
       setupOpts.formatters_by_ft.astro = lib.generators.mkLuaInline ''
         function(bufnr)
-          local prettier = { ".prettierrc", ".prettierrc.json", ".prettierrc.js", ".prettierrc.mjs", "prettier.config.js", "prettier.config.mjs" }
-          if vim.fs.root(bufnr, prettier) then
+          -- conform sets cwd only when it finds a Prettier config.
+          if require("conform").get_formatter_info("prettier", bufnr).cwd then
             return { "prettier" }
           end
           return { "biome-check" }

@@ -1,3 +1,5 @@
+# Fuzzy finder for files, text, git and symbols, under <leader>f.
+{ mkKeymap, ... }:
 {
   programs.nvf.settings.vim = {
     # Fuzzy finder under <leader>f. nvf binds no keys for it, so they are set here.
@@ -5,11 +7,9 @@
 
     keymaps =
       let
-        fzf = key: cmd: desc: {
-          mode = "n";
-          inherit key desc;
-          action = "<cmd>FzfLua ${cmd}<cr>";
-        };
+        fzf =
+          key: cmd: desc:
+          mkKeymap "n" key "<cmd>FzfLua ${cmd}<cr>" { inherit desc; };
       in
       [
         (fzf "<leader>fb" "buffers" "Buffers")
@@ -27,7 +27,6 @@
         (fzf "<leader>flr" "lsp_references" "References")
         (fzf "<leader>flsd" "lsp_document_symbols" "Document symbols")
         (fzf "<leader>flsw" "lsp_workspace_symbols" "Workspace symbols")
-        (fzf "<leader>?" "keymaps" "Keymaps")
       ];
   };
 }

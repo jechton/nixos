@@ -1,7 +1,8 @@
+# On exit, the fish nvim wrapper changes the shell to Neovim's last directory.
 { lib, ... }:
 {
-  # On exit, writes the final directory to the file named by $NVIM_CWD_FILE.
-  # The fish `nvim` wrapper (modules/home/cli/fish.nix) sets it and cds there.
+  # Writes the directory to the file named by $NVIM_CWD_FILE. The fish wrapper
+  # (modules/home/cli/fish.nix) sets it and cds there.
   programs.nvf.settings.vim.autocmds = [
     {
       event = [ "VimLeavePre" ];

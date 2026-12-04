@@ -1,3 +1,4 @@
+# Smooth scrolling, keeping 8 lines visible around the cursor.
 {
   programs.nvf.settings.vim = {
     options.scrolloff = 8; # lines kept visible around the cursor

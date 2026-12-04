@@ -1,5 +1,8 @@
+# Popup listing the keys that can follow the ones typed so far.
+let
+  rule = pattern: icon: color: { inherit pattern icon color; };
+in
 {
-  # Popup listing the keys that can follow the ones typed so far.
   programs.nvf.settings.vim.binds.whichKey = {
     enable = true;
 
@@ -77,56 +80,16 @@
       # Icons for entries the built-in rules miss. Patterns match the
       # lowercased description.
       icons.rules = [
-        {
-          pattern = "^conflicts$";
-          icon = " ";
-          color = "orange";
-        }
-        {
-          pattern = "^lsp$";
-          icon = " ";
-          color = "azure";
-        }
-        {
-          pattern = "^nix$";
-          icon = " ";
-          color = "blue";
-        }
-        {
-          pattern = "^trouble$";
-          icon = " ";
-          color = "red";
-        }
-        {
-          pattern = "%[trouble%]";
-          icon = " ";
-          color = "red";
-        }
-        {
-          pattern = "%[otter";
-          icon = " ";
-          color = "azure";
-        }
-        {
-          pattern = "^go to$";
-          icon = " ";
-          color = "azure";
-        }
-        {
-          pattern = "^workspace$";
-          icon = " ";
-          color = "azure";
-        }
-        {
-          pattern = "^surround";
-          icon = " ";
-          color = "purple";
-        }
-        {
-          pattern = "^align";
-          icon = " ";
-          color = "purple";
-        }
+        (rule "^conflicts$" " " "orange")
+        (rule "^lsp$" " " "azure")
+        (rule "^nix$" " " "blue")
+        (rule "^trouble$" " " "red")
+        (rule "%[trouble%]" " " "red")
+        (rule "%[otter" " " "azure")
+        (rule "^go to$" " " "azure")
+        (rule "^workspace$" " " "azure")
+        (rule "^surround" " " "purple")
+        (rule "^align" " " "purple")
       ];
     };
   };

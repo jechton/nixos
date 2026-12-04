@@ -1,6 +1,5 @@
+# Ctrl+hjkl moves between splits, Ctrl+arrows resizes them.
 {
-  # Ctrl+hjkl moves between splits. Resizing uses Ctrl+arrows, because
-  # Alt+hjkl belongs to mini.move.
   programs.nvf.settings.vim = {
     # New splits open below and to the right of the current window.
     options = {

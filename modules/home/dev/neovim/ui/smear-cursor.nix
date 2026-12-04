@@ -1,6 +1,7 @@
+# The cursor leaves a trail when it jumps.
 { pkgs, ... }:
 {
-  # The cursor leaves a trail when it jumps. Works in any truecolor terminal.
+  # Works in any truecolor terminal.
   programs.nvf.settings.vim.lazy.plugins."smear-cursor.nvim" = {
     package = pkgs.vimPlugins.smear-cursor-nvim;
     event = [ "DeferredUIEnter" ];

@@ -116,6 +116,20 @@
             command = "nh clean all -k 4 --keep-one --optimise \"$@\"";
           }
           {
+            name = "nvim-docs";
+            category = "tools";
+            help = "Regenerate the Neovim reference (modules/home/dev/neovim/README.md)";
+            command = ''
+              nvim="$(${memcap} nix build --no-link --print-out-paths "$PRJ_ROOT#nixosConfigurations.floptop.config.home-manager.users.jeremiah.programs.nvf.finalPackage")" || exit 1
+              tmp="$(mktemp -d)"
+              trap 'rm -rf "$tmp"' EXIT
+              cd "$tmp" || exit 1
+              # Throwaway state, so the run leaves no history or sessions behind.
+              DOCS_SRC="$PRJ_ROOT/modules/home/dev/neovim" XDG_DATA_HOME="$tmp" XDG_STATE_HOME="$tmp" XDG_CACHE_HOME="$tmp" \
+                timeout 60 "$nvim/bin/nvim" --headless -i NONE -c "luafile $PRJ_ROOT/parts/nvim-docs.lua"
+            '';
+          }
+          {
             name = "hash-url";
             category = "tools";
             help = "Prefetch a URL and print its SRI sha256 hash";

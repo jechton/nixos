@@ -1,3 +1,5 @@
+# Indent width is read from each file (2 for new files). Tabs and trailing
+# spaces are visible.
 {
   programs.nvf.settings.vim = {
     # Width for new files.

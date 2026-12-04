@@ -1,4 +1,14 @@
-{ lib, ... }:
+# Code folding. Closed folds show how many lines they hide. zR opens all, zM
+# closes all.
+{ lib, mkKeymap, ... }:
+let
+  ufo =
+    key: fn: desc:
+    mkKeymap "n" key "function() require(\"ufo\").${fn}() end" {
+      lua = true;
+      inherit desc;
+    };
+in
 {
   programs.nvf.settings.vim = {
     ui.nvim-ufo = {
@@ -30,20 +40,8 @@
 
     # Open and close every fold without changing foldlevel.
     keymaps = [
-      {
-        mode = "n";
-        key = "zR";
-        lua = true;
-        action = ''function() require("ufo").openAllFolds() end'';
-        desc = "Open all folds";
-      }
-      {
-        mode = "n";
-        key = "zM";
-        lua = true;
-        action = ''function() require("ufo").closeAllFolds() end'';
-        desc = "Close all folds";
-      }
+      (ufo "zR" "openAllFolds" "Open all folds")
+      (ufo "zM" "closeAllFolds" "Close all folds")
     ];
   };
 }

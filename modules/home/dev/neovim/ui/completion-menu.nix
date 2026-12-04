@@ -1,3 +1,4 @@
+# Completion entries are colored like code.
 { lib, ... }:
 let
   # Asks colorful-menu for one part of a completion entry.

@@ -1,4 +1,11 @@
-{ config, lib, ... }:
+# s jumps to a label, S selects a code block. <leader>th shows hints for where
+# motion keys land.
+{
+  config,
+  lib,
+  mkKeymap,
+  ...
+}:
 let
   inherit (config.lib.stylix) colors;
 in
@@ -21,12 +28,7 @@ in
     };
 
     keymaps = [
-      {
-        mode = "n";
-        key = "<leader>th";
-        action = "<cmd>Precognition toggle<cr>";
-        desc = "Toggle motion hints";
-      }
+      (mkKeymap "n" "<leader>th" "<cmd>Precognition toggle<cr>" { desc = "Toggle motion hints"; })
     ];
 
     # The hint line moves with the cursor and shifts the view by one line, which

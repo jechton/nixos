@@ -11,6 +11,7 @@ Run from the devshell (`use flake` via direnv, or `nix develop`). Type `menu` to
 - `check-updates`: list inputs with newer revisions. Does not touch `flake.lock`.
 - `plugin-test`: dry-test with the local noctalia-plugins checkout (no commit or lock change).
 - `gc`: garbage collect and optimise the store.
+- `nvim-docs`: rebuild `modules/home/dev/neovim/README.md` from the Neovim config. Each non-language module there starts with a user-facing note that it collects.
 - `hash-url <url>`: print the SRI sha256 of a URL.
 - `secret <list|edit|show|rekey|wallpapers> [name]`: manage agenix secrets.
 - `nix fmt`: run treefmt (nixfmt, statix, deadnix, keep-sorted, typos).

@@ -1,3 +1,4 @@
+# File type icons, colored by the theme.
 { lib, ... }:
 {
   programs.nvf.settings.vim = {

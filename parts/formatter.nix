@@ -19,7 +19,7 @@
         global.excludes = [
           ".git/*"
           "LICENSE"
-          "README.md"
+          "*README.md"
           "flake.lock"
           "**/*.age"
           "**/*.asc"

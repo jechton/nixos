@@ -1,7 +1,7 @@
+# The terminal tab title shows the project folder and file, with a mark when
+# unsaved.
 {
-  # Terminal tab title: "<project dir>: <file>", plus a mark when unsaved.
-  # Updates as the directory or buffer changes. The terminal restores its own
-  # title on exit.
+  # "<project dir>: <file>". The terminal restores its own title on exit.
   programs.nvf.settings.vim.options = {
     title = true;
     titlestring = "%{fnamemodify(getcwd(), ':t')}: %t%( %M%)";

@@ -1,3 +1,6 @@
+# The working directory follows the project root. <leader>fp picks a recent
+# project.
+{ mkKeymap, ... }:
 {
   programs.nvf.settings.vim = {
     # Sets the working directory to the project root (git repo, flake.nix and so
@@ -23,12 +26,7 @@
       end, { desc = "Pick a recent project" })
     '';
     keymaps = [
-      {
-        mode = "n";
-        key = "<leader>fp";
-        action = "<cmd>Projects<cr>";
-        desc = "Projects";
-      }
+      (mkKeymap "n" "<leader>fp" "<cmd>Projects<cr>" { desc = "Projects"; })
     ];
   };
 

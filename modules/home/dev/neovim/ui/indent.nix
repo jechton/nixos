@@ -1,19 +1,44 @@
-{ config, ... }:
+# Rainbow brackets, and indent guides with the current block highlighted.
+{ config, lib, ... }:
 let
   colors = config.lib.stylix.colors.withHashtag;
+  # Rainbow bracket colors, outermost first.
+  rainbow = [
+    {
+      name = "Red";
+      color = colors.base08;
+    }
+    {
+      name = "Yellow";
+      color = colors.base0A;
+    }
+    {
+      name = "Blue";
+      color = colors.base0D;
+    }
+    {
+      name = "Orange";
+      color = colors.base09;
+    }
+    {
+      name = "Green";
+      color = colors.base0B;
+    }
+    {
+      name = "Violet";
+      color = colors.base0E;
+    }
+    {
+      name = "Cyan";
+      color = colors.base0C;
+    }
+  ];
+  group = name: "RainbowDelimiter${name}";
 in
 {
   programs.nvf.settings.vim = {
     # Theme colors for the rainbow brackets.
-    highlight = {
-      RainbowDelimiterRed.fg = colors.base08;
-      RainbowDelimiterYellow.fg = colors.base0A;
-      RainbowDelimiterBlue.fg = colors.base0D;
-      RainbowDelimiterOrange.fg = colors.base09;
-      RainbowDelimiterGreen.fg = colors.base0B;
-      RainbowDelimiterViolet.fg = colors.base0E;
-      RainbowDelimiterCyan.fg = colors.base0C;
-    };
+    highlight = lib.listToAttrs (map (r: lib.nameValuePair (group r.name) { fg = r.color; }) rainbow);
 
     # Brackets colored by depth.
     visuals.rainbow-delimiters.enable = true;
@@ -22,15 +47,7 @@ in
     visuals.indent-blankline = {
       enable = true;
       setupOpts.scope = {
-        highlight = [
-          "RainbowDelimiterRed"
-          "RainbowDelimiterYellow"
-          "RainbowDelimiterBlue"
-          "RainbowDelimiterOrange"
-          "RainbowDelimiterGreen"
-          "RainbowDelimiterViolet"
-          "RainbowDelimiterCyan"
-        ];
+        highlight = map (r: group r.name) rainbow;
         # Guide only, no underlines on the first and last line.
         show_start = false;
         show_end = false;

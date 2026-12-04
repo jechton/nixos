@@ -17,12 +17,6 @@ in
       format = {
         type = [ "nixfmt" ];
       };
-      extraDiagnostics = {
-        types = [
-          "statix"
-          "deadnix"
-        ];
-      };
       lsp.servers = [ "nixd" ];
     };
     # nvf passes the editor shiftwidth as --indent, which overrides nixfmt style.

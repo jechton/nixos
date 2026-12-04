@@ -1,4 +1,10 @@
+# Completion menu with snippets and emoji (after ":"). Tab moves between snippet
+# fields. Ctrl-j, Ctrl-k and the arrows pick from the menu.
 { lib, ... }:
+let
+  # Each action is tried in turn, then the key does its usual job.
+  chain = actions: actions ++ [ "fallback" ];
+in
 {
   programs.nvf.settings.vim.autocomplete.blink-cmp = {
     enable = true;
@@ -12,35 +18,19 @@
         preselect = false;
         auto_insert = false;
       };
-      # Tab moves between snippet fields even with the menu open.
-      # Ctrl-j, Ctrl-k and the arrows pick from the menu, inside snippets too.
       keymap = {
-        "<Tab>" = lib.mkForce [
+        "<Tab>" = lib.mkForce (chain [
           "snippet_forward"
           "select_next"
-          "fallback"
-        ];
-        "<S-Tab>" = lib.mkForce [
+        ]);
+        "<S-Tab>" = lib.mkForce (chain [
           "snippet_backward"
           "select_prev"
-          "fallback"
-        ];
-        "<C-j>" = [
-          "select_next"
-          "fallback"
-        ];
-        "<C-k>" = [
-          "select_prev"
-          "fallback"
-        ];
-        "<Down>" = [
-          "select_next"
-          "fallback"
-        ];
-        "<Up>" = [
-          "select_prev"
-          "fallback"
-        ];
+        ]);
+        "<C-j>" = chain [ "select_next" ];
+        "<C-k>" = chain [ "select_prev" ];
+        "<Down>" = chain [ "select_next" ];
+        "<Up>" = chain [ "select_prev" ];
       };
       # Words from the file are suggested only after three typed letters.
       sources.providers.buffer.min_keyword_length = 3;

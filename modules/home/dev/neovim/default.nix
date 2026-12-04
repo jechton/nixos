@@ -2,6 +2,9 @@
 {
   imports = [ inputs.nvf.homeModules.default ];
 
+  # The keymap builder, as a module argument for every file here.
+  _module.args.mkKeymap = inputs.nvf.lib.nvim.binds.mkKeymap;
+
   programs.nvf = {
     enable = true;
     defaultEditor = true;

@@ -1,3 +1,5 @@
+# Spell checking in English, with programming words added. Project words go in
+# editing/spell-words.txt.
 { lib, pkgs, ... }:
 let
   # Project and tool names the dictionary lacks. One per line.

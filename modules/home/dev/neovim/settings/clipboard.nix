@@ -1,5 +1,5 @@
+# Yank, delete and paste use the Wayland system clipboard.
 {
-  # Yank, delete and paste use the Wayland system clipboard.
   programs.nvf.settings.vim.clipboard = {
     enable = true;
     registers = "unnamedplus";

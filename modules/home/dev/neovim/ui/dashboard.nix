@@ -1,9 +1,19 @@
+# Start screen with recent files and buttons for sessions and projects.
 { lib, pkgs, ... }:
 let
   startify = "require('alpha.themes.startify')";
   button =
     key: text: cmd:
     lib.generators.mkLuaInline "${startify}.button('${key}', '${text}', '${cmd}')";
+  # Layout pieces.
+  pad = val: {
+    type = "padding";
+    inherit val;
+  };
+  group = val: {
+    type = "group";
+    inherit val;
+  };
   # Banner text, drawn by figlet at build time. Trailing blank lines are dropped.
   mkHeader =
     font:
@@ -35,36 +45,21 @@ in
     enable = true;
     theme = null; # the layout below replaces it
     layout = [
-      {
-        type = "padding";
-        val = 1;
-      }
+      (pad 1)
       (lib.generators.mkLuaInline "{ type = 'text', val = ${headerLines}, opts = { hl = 'Type', position = 'center' } }")
-      {
-        type = "padding";
-        val = 2;
-      }
-      {
-        type = "group";
-        val = [
-          (button "f" "Find file" "<cmd>FzfLua files<cr>")
-          (button "g" "Search text" "<cmd>FzfLua live_grep<cr>")
-          (button "t" "File tree" "<cmd>Neotree toggle<cr>")
-          (button "e" "New file" "<cmd>ene<cr>")
-        ];
-      }
-      {
-        type = "padding";
-        val = 1;
-      }
-      {
-        type = "group";
-        val = [
-          (button "s" "Restore session" "<cmd>lua require(\"persisted\").load()<cr>")
-          (button "S" "Pick session" "<cmd>lua require(\"persisted\").select()<cr>")
-          (button "p" "Projects" "<cmd>Projects<cr>")
-        ];
-      }
+      (pad 2)
+      (group [
+        (button "f" "Find file" "<cmd>FzfLua files<cr>")
+        (button "g" "Search text" "<cmd>FzfLua live_grep<cr>")
+        (button "t" "File tree" "<cmd>Neotree toggle<cr>")
+        (button "e" "New file" "<cmd>ene<cr>")
+      ])
+      (pad 1)
+      (group [
+        (button "s" "Restore session" "<cmd>lua require(\"persisted\").load()<cr>")
+        (button "S" "Pick session" "<cmd>lua require(\"persisted\").select()<cr>")
+        (button "p" "Projects" "<cmd>Projects<cr>")
+      ])
       # Recent files in this project, then from anywhere.
       (lib.generators.mkLuaInline ''
         {
@@ -74,14 +69,8 @@ in
           end,
         }
       '')
-      {
-        type = "padding";
-        val = 1;
-      }
-      {
-        type = "group";
-        val = [ (button "q" "Quit" "<cmd>q<cr>") ];
-      }
+      (pad 1)
+      (group [ (button "q" "Quit" "<cmd>q<cr>") ])
     ];
     # Everything but the banner is left-aligned behind one shared margin. It
     # centers a block as wide as the banner, so items keep their alignment.

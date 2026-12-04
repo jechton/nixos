@@ -1,7 +1,8 @@
+# <leader>m flips a list or map between one line and block form. Handles YAML
+# lists, which gS can't.
 { pkgs, ... }:
 {
-  # <leader>m flips a list or map between one line and block form. mini.splitjoin
-  # can't do YAML `[a, b]` <-> `- a` lists, treesj can.
+  # mini.splitjoin can't do YAML `[a, b]` <-> `- a` lists, treesj can.
   programs.nvf.settings.vim = {
     lazy.plugins."treesj" = {
       package = pkgs.vimPlugins.treesj;

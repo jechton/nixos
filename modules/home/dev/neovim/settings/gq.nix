@@ -1,3 +1,4 @@
+# gq rewraps text with Neovim's own wrapping, not the language server.
 { lib, ... }:
 {
   # Neovim points formatexpr at the language server when one attaches, so gq

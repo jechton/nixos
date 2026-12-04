@@ -1,3 +1,5 @@
+# Highlights other uses of the word under the cursor, and flashes copied or
+# undone text.
 { lib, ... }:
 {
   programs.nvf.settings.vim = {

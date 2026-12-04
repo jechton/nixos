@@ -1,3 +1,6 @@
+# Select and jump by code structure: daf deletes a function. "a" takes the whole
+# thing, "i" only its inside.
+{ mkKeymap, ... }:
 let
   call = module: fn: capture: ''
     function()
@@ -9,16 +12,15 @@ let
   selects =
     key: name: capture:
     map
-      (variant: {
-        mode = [
-          "o"
-          "x"
-        ];
-        key = variant.prefix + key;
-        lua = true;
-        action = call "select" "select_textobject" "@${capture}.${variant.part}";
-        desc = "${variant.part} ${name}";
-      })
+      (
+        variant:
+        mkKeymap [ "o" "x" ] (variant.prefix + key)
+          (call "select" "select_textobject" "@${capture}.${variant.part}")
+          {
+            lua = true;
+            desc = "${variant.part} ${name}";
+          }
+      )
       [
         {
           prefix = "a";
@@ -30,16 +32,12 @@ let
         }
       ];
 
-  jump = key: fn: capture: desc: {
-    mode = [
-      "n"
-      "o"
-      "x"
-    ];
-    inherit key desc;
-    lua = true;
-    action = call "move" fn "@${capture}.outer";
-  };
+  jump =
+    key: fn: capture: desc:
+    mkKeymap [ "n" "o" "x" ] key (call "move" fn "@${capture}.outer") {
+      lua = true;
+      inherit desc;
+    };
 in
 {
   programs.nvf.settings.vim = {

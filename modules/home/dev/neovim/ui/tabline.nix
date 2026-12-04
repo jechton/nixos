@@ -27,7 +27,7 @@
           local parts = {}
           for _, level in ipairs({ "error", "warning" }) do
             if counts[level] then
-              local severity = vim.diagnostic.severity[level:sub(1, 4):upper()]
+              local severity = vim.diagnostic.severity[level:sub(1, 1):upper()]
               table.insert(parts, signs[severity] .. counts[level])
             end
           end

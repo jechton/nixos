@@ -48,6 +48,33 @@ let
       fi
     '';
   };
+  # CLAUDE.md for one account: the shared rules, then that account's bullets,
+  # which continue the "My setup" list ending context.md.
+  contextWith = file: builtins.readFile ./context.md + builtins.readFile file;
+  # Extra settings for claude-work, merged over the shared settings.json: no SSH or
+  # SSH keys, so it cannot reach prod. git's own SSH transport is unaffected.
+  # shortcut: matches command names only, so a full path or a script gets past.
+  # Sandbox claude-work if it needs to be airtight.
+  workSettings = pkgs.writeText "claude-work-settings.json" (
+    builtins.toJSON {
+      # The RTK hook rewrites some commands to `rtk <command>`, so deny both.
+      permissions.deny =
+        lib.concatMap
+          (cmd: [
+            "Bash(${cmd} *)"
+            "Bash(rtk ${cmd} *)"
+          ])
+          [
+            # keep-sorted start
+            "rsync"
+            "scp"
+            "sftp"
+            "ssh"
+            # keep-sorted end
+          ]
+        ++ [ "Read(~/.ssh/**)" ];
+    }
+  );
 in
 {
   config = lib.mkIf (!config.burrow.profiles.vm.enable) {
@@ -128,6 +155,7 @@ in
             "Bash(kill *)"
             "Bash(pkill *)"
             "Bash(rm *)"
+            "Bash(rtk git push *)"
             # keep-sorted end
           ];
           deny = [
@@ -144,6 +172,9 @@ in
             "Bash(rm -rf ~*)"
             "Bash(shutdown*)"
             "Bash(sudo *)"
+            # Decrypted agenix secrets.
+            "Read(//run/agenix.d/**)"
+            "Read(//run/agenix/**)"
           ];
         };
         promptSuggestionEnabled = false;
@@ -164,7 +195,8 @@ in
       # auto-compact and /compact) plus a distilled lazy-senior-dev rule set
       # adapted from github:DietrichGebert/ponytail (.agents/rules/ponytail.md,
       # MIT), inlined instead of running that plugin's per-session hook injection.
-      context = ./context.md;
+      # claude-work gets context-work.md in place of context-personal.md.
+      context = contextWith ./context-personal.md;
 
       # Every *.md under ./skills is loaded as a skill named after the file,
       # plus the mattpocock/skills directories in mattpocockSkills (sibling
@@ -274,18 +306,20 @@ in
 
     home.packages = [
       # Separate login, history and state under ~/.claude-work; config is shared
-      # by symlinking the home-manager-managed files from ~/.claude.
+      # by symlinking the home-manager-managed files from ~/.claude, except
+      # CLAUDE.md, which has a work version.
       (pkgs.writeShellScriptBin "claude-work" ''
         work="$HOME/.claude-work"
         mkdir -p "$work/plugins"
-        for f in CLAUDE.md settings.json keybindings.json claude-statusline .i-have-adhd-always skills; do
+        ln -sfn "$HOME/.claude/CLAUDE-work.md" "$work/CLAUDE.md"
+        for f in settings.json keybindings.json claude-statusline .i-have-adhd-always skills; do
           ln -sfn "$HOME/.claude/$f" "$work/$f"
         done
         # Plugin installs and marketplaces; plugins/store and plugins/synced stay per-account.
         for f in data marketplaces known_marketplaces.json; do
           ln -sfn "$HOME/.claude/plugins/$f" "$work/plugins/$f"
         done
-        CLAUDE_CONFIG_DIR="$work" exec claude "$@"
+        CLAUDE_CONFIG_DIR="$work" exec claude --settings ${workSettings} "$@"
       '')
       # keep-sorted start
       pkgs.ast-grep
@@ -293,6 +327,8 @@ in
       pkgs.rtk
       # keep-sorted end
     ];
+
+    home.file.".claude/CLAUDE-work.md".text = contextWith ./context-work.md;
 
     home.file.".claude/claude-statusline" = {
       source = "${statusline}/bin/claude-statusline";

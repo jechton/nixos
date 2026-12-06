@@ -1,0 +1,5 @@
+- Prod servers: Ubuntu.
+- Tools: use the repo's tooling. If it has none, use mise for tool versions and uv for Python.
+- Commands for prod servers: bash.
+- Never access a prod server, not even to read. Give me the commands to run instead.
+- Jira: some commits have a ticket. When I give one, end the commit body with `DRIF-000 #status`, where status is `done`, `review`, or `need-docs`. Never guess the number or status.

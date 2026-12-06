@@ -1,0 +1,3 @@
+- Raspberry Pi 5: Raspberry Pi OS (Debian) with Nix home-manager, not NixOS.
+- Tools: mise for tool versions, uv for Python. No pip, venv, poetry, or nvm.
+- Self-hosting: Docker Compose on the Pi, reached through Tailscale and Cloudflare Tunnels. Home Assistant runs there (Zigbee, Bubble Card). Show HA config as YAML.

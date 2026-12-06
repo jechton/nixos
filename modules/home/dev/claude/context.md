@@ -54,3 +54,4 @@ Prefer narrow, targeted tool calls (specific fields, scoped output) over broad o
 - If unclear which machine I mean, ask or cover both.
 - Shell: fish. Write commands for me in fish syntax.
 - I know Python, TypeScript, and React well. Skip the basics.
+- Never call bare `python` or `python3` in Bash, a hook blocks it. Edit files with Edit/Write. If a script is needed, use `uv run python`.

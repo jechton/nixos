@@ -35,15 +35,15 @@ let
     ];
     text = builtins.readFile ./statusline.sh;
   };
-  # PreToolUse hook: python is not installed, so a bare python/python3 command
-  # always fails. Exit 2 blocks the call and shows stderr to Claude. Only
+  # PreToolUse hook: Python scripts go through uv, so bare python/python3 is
+  # blocked. Exit 2 blocks the call and shows stderr to Claude. Only
   # command-position matches are blocked, so `uv run python ...` passes.
   denyPython = pkgs.writeShellApplication {
     name = "claude-deny-python";
     runtimeInputs = [ pkgs.jq ];
     text = ''
       if jq -e '.tool_input.command | test("(^|[;&|(]\\s*)python3?(\\s|$)")' > /dev/null; then
-        echo "python is not installed. Use Edit/Write, sed, fastmod, jq, or 'uv run python'." >&2
+        echo "Bare python is blocked. Use Edit/Write, sed, fastmod, jq, or 'uv run python'." >&2
         exit 2
       fi
     '';

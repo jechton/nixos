@@ -100,12 +100,13 @@
               nix flake update --flake "$PRJ_ROOT" --output-lock-file "$new" 2>/dev/null
               # Top-level inputs only; transitive duplicates (nixpkgs_3, ...) are skipped.
               jq -r --slurpfile new "$new" '
+                def date: if type == "number" then strftime("%Y-%m-%d") else "?" end;
                 .nodes as $old
                 | ($old.root.inputs | to_entries[] | select(.value | type == "string")) as $in
                 | select($old[$in.value].locked.rev != $new[0].nodes[$in.value].locked.rev)
                 | $old[$in.value].locked as $a
                 | $new[0].nodes[$in.value].locked as $b
-                | "\($in.key)\t\($a.rev[0:7]) (\($a.lastModified | strftime("%Y-%m-%d"))) -> \($b.rev[0:7]) (\($b.lastModified | strftime("%Y-%m-%d")))"
+                | "\($in.key)\t\($a.rev[0:7]) (\($a.lastModified | date)) -> \($b.rev[0:7]) (\($b.lastModified | date))"
               ' "$PRJ_ROOT/flake.lock" | column -t
             '';
           }

@@ -111,7 +111,6 @@ in
           noto-fonts-color-emoji
           source-sans
           source-serif
-          twemoji-color-font
           # keep-sorted end
           ;
 

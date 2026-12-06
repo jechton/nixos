@@ -18,6 +18,7 @@
     };
     setupOpts.options = {
       numbers = "none";
+      tab_size = 0; # no minimum width, which pads short names
       separator_style = "thin"; # square, a thin line between tabs
       diagnostics = "nvim_lsp";
       # Error and warning counts as "icon count", using the sign column icons.

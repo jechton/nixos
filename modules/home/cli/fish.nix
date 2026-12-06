@@ -102,6 +102,7 @@ in
       du = getExe pkgs.dust;
       man = getExe pkgs.bat-extras.batman;
       rg = getExe pkgs.bat-extras.batgrep;
+      tree = "eza --tree";
       # keep-sorted end
     };
     sessionVariables = {

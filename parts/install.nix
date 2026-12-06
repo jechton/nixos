@@ -196,7 +196,7 @@
 
           # Install
           info "Running nixos-install --flake /mnt/persist/etc/nixos#$HOSTNAME ..."
-          nixos-install --no-root-passwd \
+          nixos-install --no-root-passwd --no-channel-copy \
             --flake "/mnt/persist/etc/nixos#$HOSTNAME" \
             --option accept-flake-config true
 

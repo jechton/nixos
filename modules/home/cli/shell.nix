@@ -43,9 +43,16 @@ in
         max-connection-per-server = 16;
         split = 16;
         min-split-size = "1M";
-        max-concurrent-downloads = 5;
         file-allocation = "falloc";
         disk-cache = "64M";
+        # wait between retries instead of burning all tries at once
+        retry-wait = 5;
+        # keep the server's file date
+        remote-time = true;
+        # stop torrents once downloaded instead of seeding to ratio 1.0
+        seed-time = 0;
+        # no status block every 60s, the progress line is enough
+        summary-interval = 0;
       };
     };
 

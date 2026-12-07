@@ -101,7 +101,8 @@ in
       diff = getExe pkgs.bat-extras.batdiff;
       du = getExe pkgs.dust;
       man = getExe pkgs.bat-extras.batman;
-      rg = getExe pkgs.bat-extras.batgrep;
+      # With a pager, bat drops the file name headers and line numbers.
+      rg = "${getExe pkgs.bat-extras.batgrep} --paging=never";
       tree = "eza --tree";
       # keep-sorted end
     };

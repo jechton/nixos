@@ -1,7 +1,7 @@
 {
   # Nautilus cannot launch Terminal=true entries (the package's nvim.desktop),
-  # so this entry starts a terminal explicitly.
-  xdg.desktopEntries.Neovim = {
+  # so this override starts a terminal explicitly.
+  xdg.desktopEntries.nvim = {
     name = "Neovim";
     genericName = "Text Editor";
     exec = "ghostty -e nvim %F";

@@ -87,7 +87,7 @@ in
   home = {
     packages = [
       # keep-sorted start
-      pkgs.p7zip
+      pkgs._7zz-rar
       pkgs.unzip
       # keep-sorted end
     ];
@@ -95,7 +95,7 @@ in
     shell.enableFishIntegration = true;
     shellAliases = {
       # keep-sorted start
-      archive = "${getExe pkgs.p7zip} a -t7z -m0=lzma -mx=9 -mfb=64 -md=32m -ms=on $argv";
+      archive = "${getExe pkgs._7zz-rar} a -mx=9";
       cat = "${getExe pkgs.bat} -pp";
       df = getExe pkgs.duf;
       diff = getExe pkgs.bat-extras.batdiff;
@@ -349,35 +349,108 @@ in
         };
 
         extract = {
-          description = "Extract an archive based on its extension";
-          argumentNames = [ "file" ];
+          description = "Extract an archive based on its extension, -d deletes it afterwards";
           # fish
           body = ''
+            argparse d/delete -- $argv; or return
+            set -l file $argv[1]
             if test -z "$file"
-              echo "Usage: extract <file>"
+              echo "Usage: extract [-d|--delete] <file>"
               return 1
             end
             if not test -f "$file"
               echo "extract: no such file: $file"
               return 1
             end
+            # Archives unpack into a new folder named after them, so their
+            # contents never scatter over or overwrite the current one.
+            set -l dest (string replace -ri '\.(tar(\.(gz|bz2|xz|zst))?|tgz|tbz2|txz|tzst|(7z|zip)\.001|zip|7z|(part\d+\.)?rar)$' "" -- (path basename -- $file))
+            set -l unpack
+            # Regex for the other volumes of a split archive.
+            set -l volumes
             switch (string lower -- $file)
-              case '*.tar' '*.tar.gz' '*.tgz' '*.tar.bz2' '*.tbz2' '*.tar.xz' '*.txz' '*.tar.zst'
-                ${getExe pkgs.gnutar} -xvf "$file"
+              case '*.tar' '*.tar.gz' '*.tgz' '*.tar.bz2' '*.tbz2' '*.tar.xz' '*.txz' '*.tar.zst' '*.tzst'
+                set unpack ${getExe pkgs.gnutar} -xvf $file -C $dest
+              case '*.7z.001' '*.zip.001'
+                set unpack ${getExe pkgs._7zz-rar} x -o$dest -- $file
+                set volumes '\.\d{3}'
               case '*.zip'
-                ${getExe pkgs.unzip} "$file"
-              case '*.7z'
-                ${getExe pkgs.p7zip} x "$file"
+                set unpack ${getExe pkgs._7zz-rar} x -o$dest -- $file
+                set volumes '\.z\d+'
+              case '*.7z' '*.rar'
+                set unpack ${getExe pkgs._7zz-rar} x -o$dest -- $file
+                set volumes '\.part\d+\.rar'
+              # Single compressed files, decompressed beside the original.
               case '*.gz'
-                ${getExe pkgs.pigz} -dk "$file"
+                set unpack ${getExe pkgs.pigz} -dk -- $file
+                set dest
               case '*.bz2'
-                ${lib.getExe' pkgs.bzip2 "bzip2"} -dk "$file"
+                set unpack ${lib.getExe' pkgs.bzip2 "bzip2"} -dk -- $file
+                set dest
               case '*.xz'
-                ${lib.getExe' pkgs.xz "xz"} -dk "$file"
+                set unpack ${lib.getExe' pkgs.xz "xz"} -dk -- $file
+                set dest
+              case '*.zst'
+                set unpack ${getExe pkgs.zstd} -dk -- $file
+                set dest
               case '*'
                 echo "extract: unsupported archive type: $file"
                 return 1
             end
+            if set -q dest[1]
+              if test -e "$dest"
+                echo "extract: already exists: $dest"
+                return 1
+              end
+              mkdir -- $dest; or return
+            end
+            if not $unpack
+              # A half-filled folder would block the next attempt. Removing it
+              # is safe: it did not exist before this run.
+              set -q dest[1]; and command rm -rf -- $dest
+              return 1
+            end
+            # An archive holding a single folder would nest it inside $dest,
+            # so that folder takes the place of $dest.
+            if set -q dest[1]
+              set -l entries $dest/* $dest/.*
+              if test (count $entries) -eq 1; and test -d "$entries"; and not test -L "$entries"
+                set -l tmp (mktemp -u -p .)
+                command mv -- $dest $tmp
+                and command mv -- $tmp/(path basename -- $entries) $dest
+                and command rmdir -- $tmp
+                or return
+              end
+            end
+            if set -q _flag_delete
+              set -l parts $file
+              if set -q volumes[1]
+                set -l stem (string replace -ri '(\.part\d+\.rar|\.001|\.zip)$' "" -- $file)
+                set -l near $stem.*
+                set -a parts (string match -ri -- "^"(string escape --style=regex -- $stem)$volumes'$' $near)
+              end
+              # -f: $file is usually listed twice, as itself and as a volume.
+              command rm -f -- $parts
+            end
+          '';
+        };
+
+        mvp = {
+          description = "mv that creates missing destination folders";
+          wraps = "mv";
+          # fish
+          body = ''
+            set -l paths (string match -v -- '-*' $argv)
+            if test (count $paths) -lt 2
+              echo "Usage: mvp <source>... <destination>"
+              return 1
+            end
+            # A trailing slash or several sources mean the destination is a folder.
+            set -l dir $paths[-1]
+            if test (count $paths) -eq 2; and not string match -q '*/' -- $dir
+              set dir (path dirname -- $dir)
+            end
+            mkdir -p -- $dir; and command mv $argv
           '';
         };
 

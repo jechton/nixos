@@ -4,6 +4,27 @@
   pkgs,
   ...
 }:
+let
+  # shortcut: beta AppImage until a 3.x release lands in nixpkgs. Then swap back to pkgs.heroic.
+  heroic-beta =
+    let
+      pname = "heroic";
+      version = "3.0.0-beta.2";
+      src = pkgs.fetchurl {
+        url = "https://github.com/Heroic-Games-Launcher/HeroicGamesLauncher/releases/download/v${version}/Heroic-${version}-linux-x86_64.AppImage";
+        hash = "sha256-sZtCKLOTWB2mPWFhtEif2FBYv1E4rNbTOq+sgGkWZXI=";
+      };
+      contents = pkgs.appimageTools.extract { inherit pname version src; };
+    in
+    pkgs.appimageTools.wrapType2 {
+      inherit pname version src;
+      extraInstallCommands = ''
+        install -Dm444 ${contents}/heroic.desktop -t $out/share/applications
+        substituteInPlace $out/share/applications/heroic.desktop --replace-fail 'Exec=AppRun' 'Exec=heroic'
+        cp -r ${contents}/usr/share/icons $out/share
+      '';
+    };
+in
 {
   config = lib.mkIf (!config.burrow.profiles.vm.enable) {
     programs.prismlauncher.enable = true;
@@ -11,7 +32,7 @@
     home.packages = with pkgs; [
       # keep-sorted start
       (bottles.override { removeWarningPopup = true; })
-      heroic
+      heroic-beta
       itch
       osu-lazer-bin
       # keep-sorted end

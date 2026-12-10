@@ -22,8 +22,37 @@
       settings = {
         # Replaces the default, so add the manifest back
         manifest.url = "https://raw.githubusercontent.com/mtkennerly/ludusavi-manifest/master/data/manifest.yaml";
-        backup.path = "~/Games/Ludusavi";
+        theme = "dark";
+        # Nix manages the version
+        release.check = false;
+        backup = {
+          path = "~/Games/Ludusavi";
+          format = {
+            chosen = "zip";
+            zip.compression = "zstd";
+          };
+          # Keep older copies so a corrupt save can't overwrite the only good one.
+          # Differentials store only changed files.
+          retention = {
+            full = 2;
+            differential = 6;
+          };
+          filter.excludeStoreScreenshots = true;
+        };
         restore.path = "~/Games/Ludusavi";
+        # Backups synced from the desktop use its paths. Restore-only, so local backups keep real paths.
+        redirects = [
+          {
+            kind = "restore";
+            source = "/var/home/jeremiah";
+            target = config.home.homeDirectory;
+          }
+          {
+            kind = "restore";
+            source = "/var/mnt/honey/Bottles";
+            target = "${config.home.homeDirectory}/.local/share/bottles/bottles";
+          }
+        ];
         roots = [
           {
             path = "~/.local/share/Steam";

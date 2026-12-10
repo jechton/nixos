@@ -30,6 +30,7 @@ Pre-commit hooks run `treefmt --fail-on-change` and `betterleaks` (secret scan).
 - **Secrets:** agenix, `secrets/*.age`, keyed by `secrets/agenix-rules.nix`. Use `config.age.secrets.<name>.path`. To add one: add an entry to the rules file, then `secret edit <name>`. Needs `burrow.agenix.enable = true`.
 - **Install:** `install.sh` runs on the live ISO, sets up networking, then runs `nix run .#install` (`parts/install.nix`: disko, impermanence, `nixos-install`). Networking stays out of the flake because `nix run` needs it first.
 - **Impermanence:** root is wiped on boot. Each module persists its own state (grep `persistence`). Shared pieces are in `modules/system/impermanence.nix` and `home/jeremiah/impermanence.nix`. When you add a service that keeps state, persist its paths in the same module.
+- **Quirks:** `QUIRKS.md` lists pins, overrides, and workarounds with when to remove each. Add an entry when you add one, delete it when it goes.
 - **Research notes:** `docs/research/` holds saved findings. Check there before researching again.
 
 ## Conventions

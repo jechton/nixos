@@ -8,9 +8,6 @@ Check these after `update` or `check-updates`.
 
 | What | Where | Why | Remove when |
 | --- | --- | --- | --- |
-| Heroic 3.0 beta AppImage | `modules/home/desktop/gaming.nix` | Wanted 3.x before nixpkgs ships it. Wrapped with `appimageTools.wrapType2`, desktop entry and icons copied out by hand. Bump `version` and `hash` by hand. | nixpkgs `heroic` is 3.x. Swap back to `pkgs.heroic`. |
-| xwayland-satellite pinned to a git commit | `modules/system/niri.nix` | 0.8.2 drops Steam's context and top-bar menus. Fix is merged upstream (#494) but unreleased. | nixpkgs ships a release past 0.8.2. |
-| udiskie tests off | `modules/home/desktop/noctalia.nix` | `test_cache::test_is_valid` fails in the nixpkgs build. | The nixpkgs build passes. |
 | hadolint diagnostics off | `modules/home/dev/neovim/languages/docker.nix` | hadolint fails to build on GHC 9.12. | nixpkgs hadolint builds again. |
 | noctalia restart on resume | `modules/system/noctalia-resume.nix` | noctalia's curl pool goes stale after suspend, so plugin requests hang. | noctalia fixes its HTTP client upstream. |
 | noctalia restart once online | `modules/home/desktop/noctalia.nix` (`noctalia-wait-network`) | Google Calendar OAuth refresh races DNS at login and never retries. | noctalia retries the refresh. |

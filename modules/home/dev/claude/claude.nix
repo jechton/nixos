@@ -335,17 +335,6 @@ in
       executable = true;
     };
 
-    # ctrl+enter is taken by the terminal; "send now" stays on its ctrl+x ctrl+s default.
-    home.file.".claude/keybindings.json".text = builtins.toJSON {
-      "$schema" = "https://www.schemastore.org/claude-code-keybindings.json";
-      bindings = [
-        {
-          context = "Chat";
-          bindings."ctrl+enter" = null;
-        }
-      ];
-    };
-
     # Opts in to the i-have-adhd SessionStart hook injecting its ruleset every session.
     home.file.".claude/.i-have-adhd-always".text = "";
 

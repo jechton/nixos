@@ -25,6 +25,8 @@
           "alt+down=goto_split:bottom"
           "alt+shift+z=toggle_split_zoom"
           "alt+shift+equal=equalize_splits"
+          # Default is toggle_fullscreen; pass the key through to programs instead.
+          "ctrl+enter=unbind"
         ];
         mouse-hide-while-typing = true;
         quit-after-last-window-closed = true;

@@ -95,9 +95,17 @@ in
         };
         SCSS = oxfmt;
         TOML = oxfmt;
-        Nix.formatter.external = {
-          command = "nixfmt";
-          arguments = [ "-" ]; # read stdin, keep nixfmt's own indent
+        Nix = {
+          # nixd only. The Nix extension enables nil by default, which isn't installed.
+          language_servers = [
+            "nixd"
+            "!nil"
+            "..."
+          ];
+          formatter.external = {
+            command = "nixfmt";
+            arguments = [ "-" ]; # read stdin, keep nixfmt's own indent
+          };
         };
         Python = {
           language_servers = [

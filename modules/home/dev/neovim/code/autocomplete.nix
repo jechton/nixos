@@ -37,6 +37,8 @@ in
       # friendly-snippets keeps the common JS snippets (clg, fori, imp) in the
       # javascript set only. TypeScript gets just class and interface ones, and
       # astro gets html. Extend each so they get the JS set too.
+      # Own snippets (shared with Zed) sit in ../../snippets/<filetype>.json.
+      sources.providers.snippets.opts.search_paths = [ "${../../snippets}" ];
       sources.providers.snippets.opts.extended_filetypes = {
         astro = [
           "typescript"

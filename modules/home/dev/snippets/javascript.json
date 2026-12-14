@@ -1,0 +1,7 @@
+{
+  "Export async function": {
+    "prefix": "eaf",
+    "body": ["export async function ${1:name}(${2}) {", "\t$0", "}"],
+    "description": "export async function"
+  }
+}

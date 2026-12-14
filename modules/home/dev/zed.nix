@@ -14,6 +14,57 @@ let
   };
   # Same formatter without the lint fixes, for languages oxlint does not lint.
   oxfmt.formatter.language_server.name = "oxfmt";
+
+  # Zed reads VS Code style snippets from snippets/<language>.json, the same
+  # collection Neovim uses. Zed has no extends mechanism, so each language gets
+  # its sets merged into one file.
+  friendly = "${pkgs.vimPlugins.friendly-snippets}/snippets";
+  snippetSets = {
+    # keep-sorted start block=yes
+    # Same mix as the Neovim config: HTML for the template, JS/TS for the frontmatter.
+    astro = [
+      "html.json"
+      "javascript/javascript.json"
+      "javascript/typescript.json"
+    ];
+    css = [ "css.json" ];
+    go = [ "go.json" ];
+    html = [ "html.json" ];
+    javascript = [ "javascript/javascript.json" ];
+    markdown = [ "markdown.json" ];
+    nix = [ "nix.json" ];
+    python = [
+      "python/python.json"
+      "python/comprehension.json"
+    ];
+    # TSX gets the JS set too (clg, fori, imp live only there).
+    tsx = [
+      "javascript/javascript.json"
+      "javascript/typescript.json"
+      "javascript/react-ts.json"
+    ];
+    typescript = [
+      "javascript/javascript.json"
+      "javascript/typescript.json"
+    ];
+    # keep-sorted end
+  };
+  # Own JS snippets, shared with Neovim. Merged last so they win on a clash.
+  ownJs = ./snippets/javascript.json;
+  jsLike = [
+    "astro"
+    "javascript"
+    "tsx"
+    "typescript"
+  ];
+  mergeSnippets =
+    name: files:
+    let
+      paths = map (f: "${friendly}/${f}") files ++ lib.optional (lib.elem name jsLike) ownJs;
+    in
+    pkgs.runCommand "zed-snippets-${name}.json" { nativeBuildInputs = [ pkgs.jq ]; } ''
+      jq -s add ${lib.concatStringsSep " " paths} > $out
+    '';
 in
 {
   # Stylix's zed target sets the theme and fonts, so they are not set here.
@@ -185,6 +236,10 @@ in
       # keep-sorted end
     };
   };
+
+  xdg.configFile = lib.mapAttrs' (
+    name: files: lib.nameValuePair "zed/snippets/${name}.json" { source = mergeSnippets name files; }
+  ) snippetSets;
 
   home.persistence."/persist".directories = [
     ".config/zed"

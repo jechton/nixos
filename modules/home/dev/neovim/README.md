@@ -63,6 +63,7 @@ Search keys inside Neovim with `<leader>fk`.
 - **q-close**: q closes help, quickfix and location list windows.
 - **restore-cursor**: Files reopen at the last cursor position. Git messages start at the top.
 - **save-dirs**: Saving into a folder that does not exist creates it.
+- **save**: Ctrl-s saves the file in normal mode.
 - **search**: Lowercase searches ignore case, a capital letter makes them exact. :s previews live. Esc clears highlights.
 - **shada**: Files under /mnt, /tmp and /private are left out of recent files and marks.
 - **timeout**: A multi-key mapping must be finished within 300 ms.
@@ -361,6 +362,7 @@ astro, bash, css, docker, env, fish, go, html, jinja, json, kotlin, lua, markdow
 | `<C-L>` | n | Focus Window/Pane on the Right [Smart Splits] |
 | `<C-Left>` | n | Resize Window/Pane Left [Smart Splits] |
 | `<C-Right>` | n | Resize Window/Pane Right [Smart Splits] |
+| `<C-S>` | n | Save |
 | `<C-S>` | i | vim.lsp.buf.signature_help() |
 | `<C-T>` | n t | Toggle terminal |
 | `<C-Up>` | n | Resize Window/Pane Up [Smart Splits] |

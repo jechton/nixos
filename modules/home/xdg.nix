@@ -28,6 +28,9 @@ in
     NPM_CONFIG_USERCONFIG = "${cfg.configHome}/npm/config";
 
     PNPM_HOME = "${cfg.dataHome}/pnpm";
+    # ~/Projects is a separate btrfs subvolume, so pnpm can't hard link from the
+    # default store under dataHome. Keep the store beside the projects instead.
+    npm_config_store_dir = "${config.home.homeDirectory}/Projects/.pnpm-store";
 
     ANDROID_HOME = "${cfg.dataHome}/android";
     ANDROID_USER_HOME = "${cfg.dataHome}/android";

@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
   # oxfmt formats, and oxlint applies its safe fixes on save.
   oxc = {
@@ -19,7 +19,6 @@ in
       pkgs.basedpyright
       pkgs.gofumpt
       pkgs.gopls
-      pkgs.harper
       pkgs.nixd
       pkgs.nixfmt
       pkgs.ruff
@@ -35,18 +34,26 @@ in
       "docker-compose"
       "dockerfile"
       "fish"
-      "harper"
       "just"
       "nix"
       "oxc" # runs the project's own oxlint/oxfmt from node_modules
+      "toml"
       # keep-sorted end
     ];
 
     userSettings = {
       # keep-sorted start block=yes
+      agent.expand_terminal_card = false;
+      # Claude Code, installed from Zed's ACP registry.
+      agent_servers.claude-acp.type = "registry";
       auto_update = false;
+      bottom_dock_layout = "full";
+      close_panel_on_toggle = true;
+      collaboration_panel.button = false;
+      cursor_animation.enabled = true;
       diagnostics.inline.enabled = true;
       drag_and_drop_selection.enabled = false;
+      edit_predictions.button = false;
       # Replaces the default list, so the VCS and OS entries are repeated.
       file_scan_exclusions = [
         "**/.git"
@@ -123,17 +130,44 @@ in
         # Matches plain pyright, like the Neovim config.
         basedpyright.settings.basedpyright.analysis.typeCheckingMode = "standard";
         gopls.initialization_options.gofumpt = true;
-        nixd.binary.path_lookup = true;
         # keep-sorted end
       };
+      markdown_preview.font_family = config.stylix.fonts.sansSerif.name;
       minimap.show = "never";
       preferred_line_length = 100;
-      soft_wrap = "preferred_line_length";
+      preview_tabs = {
+        enable_preview_from_file_finder = true;
+        enable_preview_multibuffer_from_code_navigation = true;
+      };
+      reveal_if_open = true;
+      scroll_beyond_last_line = "vertical_scroll_margin";
+      search = {
+        center_on_match = true;
+      };
+      soft_wrap = "bounded";
+      sticky_scroll.enabled = true;
+      tab_bar = {
+        show_nav_history_buttons = false;
+      };
       tab_size = 2;
+      tabs = {
+        file_icons = true;
+        show_diagnostics = "all";
+      };
       telemetry = {
         diagnostics = false;
         metrics = false;
       };
+      terminal = {
+        cursor_shape = "bar";
+      };
+      title_bar = {
+        show_sign_in = false;
+      };
+      toolbar.selections_menu = false;
+      use_smartcase_search = true;
+      use_system_path_prompts = false;
+      use_system_prompts = false;
       vertical_scroll_margin = 5;
       # keep-sorted end
     };

@@ -34,12 +34,17 @@ in
       };
       # Words from the file are suggested only after three typed letters.
       sources.providers.buffer.min_keyword_length = 3;
-      # friendly-snippets maps astro to html snippets only. Add the TypeScript ones
-      # for the frontmatter and script blocks.
-      sources.providers.snippets.opts.extended_filetypes.astro = [
-        "typescript"
-        "javascript"
-      ];
+      # friendly-snippets keeps the common JS snippets (clg, fori, imp) in the
+      # javascript set only. TypeScript gets just class and interface ones, and
+      # astro gets html. Extend each so they get the JS set too.
+      sources.providers.snippets.opts.extended_filetypes = {
+        astro = [
+          "typescript"
+          "javascript"
+        ];
+        typescript = [ "javascript" ];
+        typescriptreact = [ "javascript" ];
+      };
       # Argument help while typing a function call.
       signature = {
         enabled = true;

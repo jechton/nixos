@@ -72,7 +72,7 @@ Search keys inside Neovim with `<leader>fk`.
 
 - **borders**: Borders on floating windows.
 - **code-actions**: Popup for picking a code action.
-- **colors**: Color codes are highlighted in their color. :CccPick opens a color picker.
+- **colors**: Color codes are highlighted in their color, including CSS variable uses like var(--text), which show the color of their definition. :CccPick opens a color picker.
 - **column**: Left column with fold markers, signs and relative line numbers. Length limit line from .editorconfig.
 - **completion-menu**: Completion entries are colored like code.
 - **context**: Pins the opening lines of the surrounding blocks to the top of the window.
@@ -215,6 +215,10 @@ astro, bash, css, docker, env, fish, go, html, jinja, json, kotlin, lua, markdow
 | `<leader><Space>k` | n | Swap Buffer Up [Smart Splits] |
 | `<leader><Space>l` | n | Swap Buffer Right [Smart Splits] |
 | `<leader>e` | n | File tree |
+| `<leader>kb` | n x | Boxed comment [comment-box] |
+| `<leader>kc` | n x | Centered boxed comment [comment-box] |
+| `<leader>kl` | n x | Divider line [comment-box] |
+| `<leader>kt` | n x | Titled line [comment-box] |
 | `<leader>m` | n | Toggle list or map layout |
 | `<leader>ns` | n | Split Nix attribute path |
 | `<leader>ql` | n | select session [Persisted] |

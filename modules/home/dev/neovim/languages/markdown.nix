@@ -18,10 +18,6 @@
         "rumdl" # lint errors while typing
       ];
       extraDiagnostics.enable = false; # rumdl LSP covers it, and this only ran on save
-      format.type = [
-        "rumdl"
-        "injected" # formats code blocks with their language's formatter
-      ];
       extensions.markview-nvim = {
         enable = true;
         # Rendering starts off, toggle with <leader>tm. Hybrid mode shows raw

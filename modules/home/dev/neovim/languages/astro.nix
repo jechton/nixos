@@ -8,7 +8,8 @@
       extraDiagnostics.enable = false; # eslint only, no project uses it
     };
 
-    # Prettier where the project configures it, Biome otherwise.
+    # oxfmt where the project has an oxfmt config (it skips .astro files silently
+    # without one), then Prettier where configured, Biome otherwise.
     formatter.conform-nvim = {
       enable = true;
       presets = {
@@ -18,7 +19,10 @@
       };
       setupOpts.formatters_by_ft.astro = lib.generators.mkLuaInline ''
         function(bufnr)
-          -- conform sets cwd only when it finds a Prettier config.
+          -- conform sets cwd only when it finds the formatter's config.
+          if require("conform").get_formatter_info("oxfmt", bufnr).cwd then
+            return { "oxfmt" }
+          end
           if require("conform").get_formatter_info("prettier", bufnr).cwd then
             return { "prettier" }
           end

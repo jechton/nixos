@@ -92,7 +92,7 @@ Search keys inside Neovim with `<leader>fk`.
 
 ### Languages
 
-astro, bash, css, docker, env, fish, go, html, jinja, json, kotlin, lua, markdown, nix, python, sql, toml, typescript, xml, yaml.
+astro, bash, css, docker, env, fish, go, html, jinja, json, kotlin, lua, markdown, nix, oxc, python, sql, toml, typescript, xml, yaml.
 
 ## Keys
 

@@ -21,9 +21,10 @@ Search keys inside Neovim with `<leader>fk`.
 - **align**: Lines text up in columns: ga, then the separator.
 - **autopairs**: Closes brackets and quotes. Enter between an opening and closing tag puts the cursor on its own line between them.
 - **boole**: Ctrl-a / Ctrl-x also cycle words: true/false, yes/no, on/off, weekdays, months.
+- **comment-box**: Boxed comments, titled lines and divider lines, in the file's own comment style. Works on the current line or a visual selection. <leader>k: b box, c centered box, t titled line, l plain line.
 - **csv**: CSV and TSV files show as aligned columns. :CsvViewToggle switches it.
 - **move**: Alt+hjkl moves lines and selections.
-- **replace**: Project-wide find and replace with a live preview.
+- **replace**: Find and replace. <leader>fR is project-wide with a live preview. :S/old/new/g (vim-abolish) keeps case: talk, Talk and TALK become chat, Chat and CHAT.
 - **smart-paste**: Pasted text takes the indent of the cursor line.
 - **spellcheck**: Spell checking in English, with programming words added. Project words go in editing/spell-words.txt.
 - **splitjoin**: gS toggles a list or call between one line and one item per line.

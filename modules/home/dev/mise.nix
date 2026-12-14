@@ -13,16 +13,13 @@
       settings = {
         auto_install = true; # Automatically install missing tools when running `mise x`, `mise run`
 
-        node = {
-          compile = false; # use precompiled binaries; this box otherwise defaults to a from-source build
-        };
+        all_compile = false; # use precompiled binaries; otherwise defaults to a from-source build
 
         npm = {
           package_manager = "aube";
         };
 
         python = {
-          compile = false; # use precompiled binaries; this box otherwise defaults to a from-source build
           uv_venv_auto = true;
         };
 

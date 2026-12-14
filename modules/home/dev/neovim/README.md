@@ -63,6 +63,7 @@ Search keys inside Neovim with `<leader>fk`.
 - **restore-cursor**: Files reopen at the last cursor position. Git messages start at the top.
 - **save-dirs**: Saving into a folder that does not exist creates it.
 - **search**: Lowercase searches ignore case, a capital letter makes them exact. :s previews live. Esc clears highlights.
+- **shada**: Files under /mnt, /tmp and /private are left out of recent files and marks.
 - **timeout**: A multi-key mapping must be finished within 300 ms.
 - **wrap**: Long lines wrap at word boundaries. j, k and the arrows move by screen line.
 

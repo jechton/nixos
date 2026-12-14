@@ -1,5 +1,12 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 let
+  # The icon theme only matches gruvbox schemes.
+  isGruvbox = lib.hasPrefix "gruvbox" config.burrow.theme.colorScheme;
   # oxfmt formats, and oxlint applies its safe fixes on save.
   oxc = {
     formatter.language_server.name = "oxfmt";
@@ -12,6 +19,10 @@ in
   # Stylix's zed target sets the theme and fonts, so they are not set here.
   programs.zed-editor = {
     enable = true;
+
+    # Read-only symlink into the store, so removing a setting here removes it
+    # from the live file. Zed's UI can no longer write settings.
+    mutableUserSettings = false;
 
     # Zed finds these on PATH instead of downloading its own copies.
     extraPackages = [
@@ -39,7 +50,8 @@ in
       "oxc" # runs the project's own oxlint/oxfmt from node_modules
       "toml"
       # keep-sorted end
-    ];
+    ]
+    ++ lib.optional isGruvbox "gruvbox-material-icons";
 
     userSettings = {
       # keep-sorted start block=yes
@@ -65,6 +77,7 @@ in
       ];
       format_on_save = "on";
       git.inline_blame.enabled = false;
+      icon_theme = lib.mkIf isGruvbox "Gruvbox Material Icon Theme";
       indent_guides.coloring = "indent_aware";
       languages = {
         # keep-sorted start block=yes case=no

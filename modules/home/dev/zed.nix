@@ -192,8 +192,26 @@ in
       lsp = {
         # keep-sorted start block=yes
         # Matches plain pyright, like the Neovim config.
-        basedpyright.settings.basedpyright.analysis.typeCheckingMode = "standard";
-        gopls.initialization_options.gofumpt = true;
+        # Frontmatter and script completions come from the bundled TS service.
+        astro-language-server.settings = {
+          javascript.suggest.completeFunctionCalls = true;
+          typescript.suggest.completeFunctionCalls = true;
+        };
+        basedpyright.settings.basedpyright.analysis = {
+          # Insert () when accepting a function completion.
+          completeFunctionParens = true;
+          typeCheckingMode = "standard";
+        };
+        gopls.initialization_options = {
+          gofumpt = true;
+          # Insert () with argument placeholders when accepting a function completion.
+          usePlaceholders = true;
+        };
+        # Insert () when accepting a function completion.
+        vtsls.settings = {
+          javascript.suggest.completeFunctionCalls = true;
+          typescript.suggest.completeFunctionCalls = true;
+        };
         # keep-sorted end
       };
       markdown_preview.font_family = config.stylix.fonts.sansSerif.name;

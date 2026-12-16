@@ -104,6 +104,27 @@ in
     ]
     ++ lib.optional isGruvbox "gruvbox-material-icons";
 
+    # Opens in the center pane, so lazygit gets the full editor area.
+    userTasks = [
+      {
+        label = "lazygit";
+        command = "lazygit";
+        use_new_terminal = true;
+        reveal_target = "center";
+        hide = "on_success";
+      }
+    ];
+
+    userKeymaps = [
+      {
+        context = "Workspace";
+        bindings."ctrl-alt-l" = [
+          "task::Spawn"
+          { task_name = "lazygit"; }
+        ];
+      }
+    ];
+
     userSettings = {
       # keep-sorted start block=yes
       agent.expand_terminal_card = false;

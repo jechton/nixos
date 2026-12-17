@@ -116,8 +116,9 @@ in
     ];
 
     userKeymaps = [
+      # No context: Zed's default ctrl-alt-l (language server menu) has none, and
+      # it outranks a Workspace binding.
       {
-        context = "Workspace";
         bindings."ctrl-alt-l" = [
           "task::Spawn"
           { task_name = "lazygit"; }

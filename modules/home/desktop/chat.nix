@@ -171,118 +171,120 @@ in
 {
   imports = [ inputs.nixcord.homeModules.nixcord ];
 
-  config = lib.mkIf (!config.burrow.profiles.vm.enable) {
-    home.packages = [
-      # keep-sorted start
-      pkgs.signal-desktop
-      pkgs.slack
-      pkgs.telegram-desktop
-      # keep-sorted end
-    ];
+  # Off on every profile: the stylix target reads removed nixcord options and fails evaluation on vm.
+  config = lib.mkMerge [
+    { stylix.targets.nixcord.enable = false; }
+    (lib.mkIf (!config.burrow.profiles.vm.enable) {
+      home.packages = [
+        # keep-sorted start
+        pkgs.signal-desktop
+        pkgs.slack
+        pkgs.telegram-desktop
+        # keep-sorted end
+      ];
 
-    stylix.targets.nixcord.enable = false;
-
-    programs.nixcord = {
-      enable = true;
-      discord.enable = false;
-      equibop = {
+      programs.nixcord = {
         enable = true;
-        settings = {
-          # keep-sorted start block=yes
-          arRPC = true;
-          badgeOnlyForMentions = true;
-          clickTrayToShowHide = true;
-          discordBranch = "stable";
-          enableSplashScreen = false;
-          minimizeToTray = true;
-          # Minimize flashing on startup
-          splashBackground = c.base00;
-          splashColor = c.base05;
-          splashProgress = true;
-          splashTheming = true;
-          startMinimized = true;
-          # keep-sorted end
+        discord.electron.enable = false;
+        equibop = {
+          enable = true;
+          settings = {
+            # keep-sorted start block=yes
+            arRPC = true;
+            badgeOnlyForMentions = true;
+            clickTrayToShowHide = true;
+            discordBranch = "stable";
+            enableSplashScreen = false;
+            minimizeToTray = true;
+            # Minimize flashing on startup
+            splashBackground = c.base00;
+            splashColor = c.base05;
+            splashProgress = true;
+            splashTheming = true;
+            startMinimized = true;
+            # keep-sorted end
+          };
+          state = {
+            firstLaunch = false;
+          };
         };
-        state = {
-          firstLaunch = false;
+        config = {
+          themes.system24 = system24;
+          enabledThemes = [ "system24.css" ];
+        };
+        equibopConfig = {
+          plugins = {
+            # keep-sorted start block=yes
+            betterFolders = {
+              enable = true;
+              sidebar = false;
+              closeAllFolders = true;
+              closeAllHomeButton = true;
+              closeOthers = true;
+              forceOpen = true;
+            };
+            betterGifAltText.enable = true;
+            betterGifPicker.enable = true;
+            betterInvites.enable = true;
+            blurNSFW.enable = true;
+            callTimer = {
+              enable = true;
+              format = "human";
+            };
+            characterCounter.enable = true;
+            clearURLS.enable = true;
+            declutter = {
+              enable = true;
+              alwaysShowUsername = false;
+              removeAudioMenus = false;
+              removeClanTag = false;
+              removeNameplate = false;
+              removeProfileEffect = false;
+              removeProfileFrame = false;
+              removeShopAboveDms = true;
+            };
+            friendsSince.enable = true;
+            fullSearchContext.enable = true;
+            gitHubRepos.enable = true;
+            greetStickerPicker.enable = true;
+            homeTyping.enable = true;
+            implicitRelationships.enable = true;
+            mentionAvatars.enable = true;
+            moreCommands.enable = true;
+            musicRichPresence = {
+              enable = true;
+              nameFormat = "song-first";
+              scrobblerBackend = "listenbrainz";
+              useListeningStatus = true;
+              username = "jechton";
+            };
+            mutualGroupDMs.enable = true;
+            noF1.enable = true;
+            noNitroUpsell.enable = true;
+            noReplyMention = {
+              enable = true;
+              inverseShiftReply = true;
+            };
+            noServerEmojis = {
+              enable = true;
+              shownEmojis = "currentServer";
+            };
+            previewMessage.enable = true;
+            typingIndicator.enable = true;
+            typingTweaks.enable = true;
+            viewRaw.enable = true;
+            whoReacted.enable = true;
+            # keep-sorted end
+          };
         };
       };
-      config = {
-        themes.system24 = system24;
-        enabledThemes = [ "system24.css" ];
-      };
-      equibopConfig = {
-        plugins = {
-          # keep-sorted start block=yes
-          betterFolders = {
-            enable = true;
-            sidebar = false;
-            closeAllFolders = true;
-            closeAllHomeButton = true;
-            closeOthers = true;
-            forceOpen = true;
-          };
-          betterGifAltText.enable = true;
-          betterGifPicker.enable = true;
-          betterInvites.enable = true;
-          blurNSFW.enable = true;
-          callTimer = {
-            enable = true;
-            format = "human";
-          };
-          characterCounter.enable = true;
-          clearURLS.enable = true;
-          declutter = {
-            enable = true;
-            alwaysShowUsername = false;
-            removeAudioMenus = false;
-            removeClanTag = false;
-            removeNameplate = false;
-            removeProfileEffect = false;
-            removeProfileFrame = false;
-            removeShopAboveDms = true;
-          };
-          friendsSince.enable = true;
-          fullSearchContext.enable = true;
-          gitHubRepos.enable = true;
-          greetStickerPicker.enable = true;
-          homeTyping.enable = true;
-          implicitRelationships.enable = true;
-          mentionAvatars.enable = true;
-          moreCommands.enable = true;
-          musicRichPresence = {
-            enable = true;
-            nameFormat = "song-first";
-            scrobblerBackend = "listenbrainz";
-            useListeningStatus = true;
-            username = "jechton";
-          };
-          mutualGroupDMs.enable = true;
-          noF1.enable = true;
-          noNitroUpsell.enable = true;
-          noReplyMention = {
-            enable = true;
-            inverseShiftReply = true;
-          };
-          noServerEmojis = {
-            enable = true;
-            shownEmojis = "currentServer";
-          };
-          previewMessage.enable = true;
-          typingIndicator.enable = true;
-          typingTweaks.enable = true;
-          viewRaw.enable = true;
-          whoReacted.enable = true;
-          # keep-sorted end
-        };
-      };
-    };
 
-    home.persistence."/persist".directories = [
-      ".config/Signal"
-      ".config/Slack"
-      ".config/equibop/sessionData"
-      ".local/share/TelegramDesktop"
-    ];
-  };
+      home.persistence."/persist".directories = [
+        ".config/Signal"
+        ".config/Slack"
+        ".config/equibop/sessionData"
+        ".local/share/TelegramDesktop"
+      ];
+    })
+  ];
 }

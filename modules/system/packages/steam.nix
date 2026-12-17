@@ -1,5 +1,4 @@
 {
-  inputs,
   lib,
   config,
   pkgs,
@@ -7,12 +6,10 @@
 }:
 {
   config = lib.mkIf (!config.burrow.profiles.vm.enable) {
-    nixpkgs.overlays = [ inputs.millennium.overlays.default ];
-
     programs = {
       steam = {
         enable = true;
-        package = pkgs.millennium-steam;
+        package = pkgs.steamWithMillennium;
         protontricks.enable = true;
         gamescopeSession.enable = true;
         # For laptop, should set to gamescope -W 1920 -H 1200 -r 60 -f --adaptive-sync -- %command%

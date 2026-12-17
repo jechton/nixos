@@ -123,6 +123,15 @@ in
           { task_name = "lazygit"; }
         ];
       }
+      # VS Code's newline keys. Zed gives ctrl-enter to the inline assistant, and
+      # ctrl-shift-enter to the REPL in files with a Jupyter kernel.
+      {
+        context = "!AcpThread > Editor && mode == full";
+        bindings = {
+          ctrl-enter = "editor::NewlineBelow";
+          ctrl-shift-enter = "editor::NewlineAbove";
+        };
+      }
     ];
 
     userSettings = {

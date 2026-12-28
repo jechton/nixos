@@ -11,6 +11,7 @@
     home.packages = with pkgs; [
       # keep-sorted start
       (bottles.override { removeWarningPopup = true; })
+      archipelago
       heroic
       itch
       osu-lazer-bin
@@ -75,6 +76,7 @@
       ".config/heroic"
       ".config/itch"
       ".config/millennium"
+      ".local/share/Archipelago"
       ".local/share/Steam"
       ".local/share/bottles"
       ".local/share/osu"

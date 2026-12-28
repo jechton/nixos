@@ -36,6 +36,7 @@
           inputs.agenix.packages.${system}.default
           pkgs.jq
           pkgs.mkpasswd
+          pkgs.nix-output-monitor
           #keep-sorted end
         ]
         ++ builtins.attrValues config.treefmt.build.programs;
@@ -80,7 +81,8 @@
                 set -- $picked
               fi
               echo -e "Updating flake...\n"
-              nix flake update --flake "$PRJ_ROOT" "$@"
+              set -o pipefail
+              nix flake update --flake "$PRJ_ROOT" --log-format internal-json -v "$@" 2>&1 | nom --json || exit 1
               git -C "$PRJ_ROOT" add "$PRJ_ROOT/flake.lock"
               if [ "$#" -gt 0 ]; then
                 git -C "$PRJ_ROOT" commit -m "chore: update $*"

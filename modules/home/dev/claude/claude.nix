@@ -322,8 +322,8 @@ in
         CLAUDE_CONFIG_DIR="$work" exec claude --settings ${workSettings} "$@"
       '')
       # keep-sorted start
+      (pkgs.fastmod.overrideAttrs { doCheck = false; })
       pkgs.ast-grep
-      pkgs.fastmod
       pkgs.rtk
       # keep-sorted end
     ];

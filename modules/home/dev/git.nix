@@ -215,8 +215,8 @@
               colorArg = "always";
               pager = "delta --paging=never --features=defaults lazygit";
             };
-            branchLogCmd = "${logCmd} {{branchName}}";
-            allBranchesLogCmds = [ "${logCmd} --all" ];
+            branchLogs = [ { customLogCommand = "${logCmd} {{branchName}}"; } ];
+            allBranchesLogs = [ { customLogCommand = "${logCmd} --all"; } ];
 
             overrideGpg = true;
           };

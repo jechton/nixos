@@ -8,8 +8,10 @@ Check these after `update` or `check-updates`.
 
 | What | Where | Why | Remove when |
 | --- | --- | --- | --- |
+| aseprite disabled | `modules/home/desktop/creative.nix` | Its bundled Skia (m124) fails to compile with clang 23: skcms uses `__builtin_ia32_vcvtph2ps256`, removed in clang 22. No nixpkgs issue yet. | nixpkgs aseprite builds again. |
 | hadolint diagnostics off | `modules/home/dev/neovim/languages/docker.nix` | hadolint fails to build on GHC 9.12. | nixpkgs hadolint builds again. |
 | nvim-highlight-colors patches | `modules/home/dev/neovim/ui/colors.nix` | `get_css_var_color` skips short-hex expansion, so `--x: #fff` and `var(--x)` never highlight, and it ignores `--x: light-dark(a, b)` definitions. Highlights also skip `TextChangedI`, so they lag until you leave insert mode. | Upstream fixes both. |
+| fastmod tests skipped | `modules/home/dev/claude/claude.nix` | Its cargo tests can't find the built binary in the sandbox (`NotFoundError` on `target/.../out/fastmod`), so the build fails. | nixpkgs fastmod builds again. |
 | noctalia restart on resume | `modules/system/noctalia-resume.nix` | noctalia's curl pool goes stale after suspend, so plugin requests hang. | noctalia fixes its HTTP client upstream. |
 | noctalia restart once online | `modules/home/desktop/noctalia.nix` (`noctalia-wait-network`) | Google Calendar OAuth refresh races DNS at login and never retries. | noctalia retries the refresh. |
 

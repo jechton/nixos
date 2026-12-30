@@ -14,7 +14,7 @@
     # manages its own vault registry at runtime and it persists via that mount.
     home.packages = with pkgs; [
       # keep-sorted start
-      aseprite
+      # aseprite # disabled, see QUIRKS.md
       blender
       gimp
       hunspell

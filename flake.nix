@@ -228,6 +228,10 @@
             hostModule = ./hosts/vm;
           };
 
+          desktop = mkHost {
+            hostModule = ./hosts/desktop;
+          };
+
           floptop = mkHost {
             hostModule = ./hosts/floptop;
           };

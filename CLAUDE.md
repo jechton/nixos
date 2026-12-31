@@ -1,4 +1,4 @@
-Personal NixOS flake (flake-parts) for two hosts: `floptop` (laptop) and `vm`. Uses home-manager, disko, impermanence, agenix, niri, and stylix.
+Personal NixOS flake (flake-parts) for three hosts: `floptop` (laptop), `desktop`, and `vm`. Uses home-manager, disko, impermanence, agenix, niri, and stylix.
 
 ## Commands
 

@@ -4,6 +4,18 @@
   pkgs,
   ...
 }:
+let
+  apdoomBin = lib.getExe (
+    pkgs.appimageTools.wrapType2 {
+      pname = "apdoom";
+      version = "2.0.0";
+      src = pkgs.fetchurl {
+        url = "https://github.com/ArchipelagoDoom/APDoom/releases/download/v2.0.0/APDoom-2.0-Linux-x86_64.AppImage";
+        hash = "sha256-NuYzY61kPDxMk9NdFV6/t+DdEFLjXiZak3yuSTxjeio=";
+      };
+    }
+  );
+in
 {
   config = lib.mkIf (!config.burrow.profiles.vm.enable) {
     programs.prismlauncher.enable = true;
@@ -16,6 +28,13 @@
       itch
       osu-lazer-bin
       # keep-sorted end
+
+      # APDoom writes saves to ./save, so run it from the synced Games folder
+      (writeShellScriptBin "apdoom" ''
+        mkdir -p ~/Games/apdoom && cd ~/Games/apdoom || exit 1
+        exec ${apdoomBin} \
+          -iwad ~/.local/share/Steam/steamapps/common/"Ultimate Doom"/base/DOOM.WAD "$@"
+      '')
     ];
 
     services.ludusavi = {

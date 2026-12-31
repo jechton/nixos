@@ -37,56 +37,62 @@ let
   '';
 in
 {
-  config = mkIf config.burrow.profiles.laptop.enable {
-    environment.systemPackages = [
-      pkgs.acpi
-      pkgs.powertop
-    ];
-
-    services = {
-      acpid.enable = true;
-      tuned = {
-        enable = true;
-        ppdSettings.main.battery_detection = true;
+  config = lib.modules.mkMerge [
+    {
+      # noctalia doesn't lock automatically on suspend (its PrepareForSleep
+      # handler only manages idle-overlay/night-light/bluetooth), so lock
+      # explicitly before sleep.target. Runs on every host, since desktops
+      # suspend too. On laptops it also covers lid close, since that suspends
+      # via logind's default HandleLidSwitch.
+      systemd.user.services.lock-before-sleep = {
+        description = "Lock the session before suspending";
+        before = [ "sleep.target" ];
+        wantedBy = [ "sleep.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          # user units don't get the system PATH, so spell out the profile path
+          ExecStart = "/run/current-system/sw/bin/noctalia msg session lock";
+        };
       };
-      upower.enable = true;
+    }
 
-      udev.extraRules = ''
-        SUBSYSTEM=="power_supply", RUN+="${setPowerProfile}"
-      '';
+    (mkIf config.burrow.profiles.laptop.enable {
+      environment.systemPackages = [
+        pkgs.acpi
+        pkgs.powertop
+      ];
 
-      logind.settings.Login = {
-        # hibernate is disabled (security.protectKernelImage sets nohibernate),
-        # so use plain suspend instead of suspend-then-hibernate
-        HandlePowerKey = "suspend";
+      services = {
+        acpid.enable = true;
+        tuned = {
+          enable = true;
+          ppdSettings.main.battery_detection = true;
+        };
+        upower.enable = true;
+
+        udev.extraRules = ''
+          SUBSYSTEM=="power_supply", RUN+="${setPowerProfile}"
+        '';
+
+        logind.settings.Login = {
+          # hibernate is disabled (security.protectKernelImage sets nohibernate),
+          # so use plain suspend instead of suspend-then-hibernate
+          HandlePowerKey = "suspend";
+        };
       };
-    };
 
-    # set the initial profile at boot; udev only fires on subsequent changes
-    systemd.services.set-initial-power-profile = {
-      description = "Set initial power profile based on AC/battery state";
-      after = [ "tuned-ppd.service" ];
-      wants = [ "tuned-ppd.service" ];
-      wantedBy = [ "multi-user.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        ExecStart = "${setPowerProfile}";
+      # set the initial profile at boot; udev only fires on subsequent changes
+      systemd.services.set-initial-power-profile = {
+        description = "Set initial power profile based on AC/battery state";
+        after = [ "tuned-ppd.service" ];
+        wants = [ "tuned-ppd.service" ];
+        wantedBy = [ "multi-user.target" ];
+        serviceConfig = {
+          Type = "oneshot";
+          ExecStart = "${setPowerProfile}";
+        };
       };
-    };
 
-    # noctalia doesn't lock automatically on suspend (its PrepareForSleep
-    # handler only manages idle-overlay/night-light/bluetooth), so lock
-    # explicitly before sleep.target - covers lid close too, since that
-    # also suspends via logind's default HandleLidSwitch.
-    systemd.user.services.lock-before-sleep = {
-      description = "Lock the session before suspending";
-      before = [ "sleep.target" ];
-      wantedBy = [ "sleep.target" ];
-      serviceConfig = {
-        Type = "oneshot";
-        # user units don't get the system PATH, so spell out the profile path
-        ExecStart = "/run/current-system/sw/bin/noctalia msg session lock";
-      };
-    };
-  };
+    })
+  ];
 }

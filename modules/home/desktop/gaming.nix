@@ -60,6 +60,13 @@ in
           filter.excludeStoreScreenshots = true;
         };
         restore.path = "~/Games/Ludusavi";
+        # Not in the manifest. Saves live where the apdoom wrapper runs.
+        customGames = [
+          {
+            name = "APDoom";
+            files = [ "~/Games/apdoom/save" ];
+          }
+        ];
         # Backups synced from the desktop use its paths. Restore-only, so local backups keep real paths.
         redirects = [
           {
